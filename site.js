@@ -56,15 +56,11 @@ $$('[data-n-open]').forEach(e=>{e.textContent=opened.length;e.closest('.pill').h
 $$('.cat[data-k]').forEach(c=>{const a=opened.filter(e=>e.dataset.k===c.dataset.k),k=a.length;$('p',c).innerHTML=k?`<b>${k}</b>${c.dataset.c} ${a.some(e=>['지금','오늘'].includes(e.r.big))?'열려 있어요':c.dataset.w}`:`<b>${c.dataset.a}</b>${c.dataset.c}`});
 const tick=$('.tick');if(tick){const now=r=>['지금','오늘'].includes(r.big),at=e=>now(e.r)?+T:+e.r.d;let a=sorted([...opened]).filter(e=>e.r.d&&n(e.r.d)<=31);const only=a.length>=5;if(!only)a=[...opened,...coming].filter(e=>e.r.d).sort((x,y)=>at(x)-at(y));a=a.slice(0,16);
  if(a.length>=5){const one=()=>a.map(e=>{const l=el('a',{href:link(e)});const b=el('b');b.textContent=now(e.r)?e.r.big:dd(n(e.r.d))+(e.r.w&&!only?' '+e.r.w:'');l.append(b,nick(e));return el('li',{},l)});const u=$('ul',tick);u.append(...one(),...one().map(x=>(x.setAttribute('aria-hidden',true),$('a',x).tabIndex=-1,x)));
-  u.style.setProperty('--t',a.length*5+'s');$('strong',tick).textContent=only?tick.dataset.a:tick.dataset.b;$('button',tick).onclick=e=>{const off=tick.classList.toggle('off');e.currentTarget.setAttribute('aria-label',off?'흐르는 목록 움직이기':'흐르는 목록 멈추기');$('use',tick).setAttribute('href',off?'#i-play':'#i-pause')}}else tick.hidden=true}
-const strip=$('.strip');if(strip){const box=$('#soon'),all=sorted([...box.children]).filter(e=>e.r&&e.r.d),cur=mi(T),N=8,by=i=>all.filter(e=>Math.max(mi(e.r.d),cur)===cur+i);
- const pick=i=>{const a=by(i),m=(cur+i)%12+1;$$('button',strip).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$$('.row',box).forEach(e=>e.hidden=true);a.slice(0,7).forEach(e=>e.hidden=false);
-  $('#soonsub').innerHTML=`<b>${m}월에 챙길 것 ${a.length}${box.dataset.c}</b>${a.some(e=>e.r.c==='past')?' · ‘쯤’은 지난번 날짜로 본 때예요':''}`;const o=$('#soonmore');o.hidden=a.length<=7;o.href=`find/?m=${m}`;$('span',o).textContent=`${m}월 ${a.length}${box.dataset.c} 모두 보기`;$('#soonnone').hidden=a.length>0};
- for(let i=0;i<N;i++){const y=Math.floor((cur+i)/12),m=(cur+i)%12+1,c=by(i).length,b=el('button',{type:'button',className:c?'':'z'},el('small',{},!i||m===1?`${y}년`:''),el('b',{},`${m}월`),el('i',{},c?`${c}${box.dataset.c}`:'–'));b.setAttribute('aria-label',`${y}년 ${m}월 ${c}${box.dataset.c}`);b.onclick=()=>pick(i);strip.append(b)}
- let f=0;while(f<N-1&&!by(f).length)f++;pick(f);box.append(...all)}
-const again2=$('#again');if(again2){const a=sorted(rows.filter(e=>e.r&&e.r.g==='C')).slice(0,10),u=$('ul',again2);again2.hidden=a.length<3;
- u.append(...a.map(e=>{const h=el('div',{className:'hd'},el('small',{textContent:$('.chip',e).textContent.trim()}),el('b',{innerHTML:e.r.big}),el('span',{textContent:e.r.sub})),g=$('.gi',e);
-  return el('li',{className:[...e.classList].find(c=>/^c\d/.test(c))||''},h,el('div',{className:'bd'},el('a',{href:link(e),textContent:nick(e)}),el('p',{textContent:g?g.textContent:''})))}))}
+  u.style.setProperty('--t',a.length*5+'s');$('strong',tick).textContent=only?tick.dataset.a:tick.dataset.b;$('button',tick).onclick=e=>{const off=tick.classList.toggle('off');e.currentTarget.setAttribute('aria-label',off?'흐르는 목록 움직이기':'흐르는 목록 멈추기');$('use',tick).setAttribute('href',off?'#i-play':'#i-pause')};tick.hidden=false}}
+// which list an item belongs to depends on the day of the visit
+const now=$('#now'),soon=$('#soon');if(now&&soon){const all=sorted([...now.children,...soon.children].filter(e=>e.r));for(const e of [...now.children,...soon.children])e.hidden=true;
+ const put=(u,g)=>{const a=all.filter(e=>e.r.g===g);a.forEach((e,i)=>{e.hidden=i>=12;u.append(e)});u.closest('section').hidden=!a.length};put(now,'A');put(soon,'B')}
+const gone=$('#past');if(gone){const a=sorted([...gone.children].filter(e=>e.r&&e.r.g==='C')).slice(0,10);for(const e of gone.children)e.hidden=true;for(const e of a){e.hidden=false;gone.append(e)}gone.closest('section').hidden=a.length<3}
 // find
 let F=null,order=()=>{},asked='';const flt=$('.flt'),terms=()=>F.q.trim().toLowerCase().split(/\s+/).filter(Boolean),own=(e,t)=>t.every(x=>e.dataset.t.split('‖')[0].includes(x));
 function show(){const t=terms();let c=0;if(asked!==t.join()){asked=t.join();order()}

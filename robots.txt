@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://teamhyeok.github.io/yorisadeul/sitemap.xml
