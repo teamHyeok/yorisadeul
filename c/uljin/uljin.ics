@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:울진대게와 붉은대게축제
+BEGIN:VEVENT
+UID:uljin-day-20270226@cooking.gadeul
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270302
+SUMMARY:울진대게와 붉은대게축제
+DESCRIPTION:https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cm
+ sCntntsId=1892201\n날짜는 바뀔 수 있어요. 공식 안내를 확
+ 인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

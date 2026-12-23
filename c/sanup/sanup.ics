@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:양식·중식·일식·제과·제빵 산업기사
+BEGIN:VEVENT
+UID:sanup-open-20270720@cooking.gadeul
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:접수 시작: 양식·중식·일식·제과·제빵 산업기
+ 사 (필기)
+DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
+ 식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sanup-close-20270723@cooking.gadeul
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:접수 마감: 양식·중식·일식·제과·제빵 산업기
+ 사 (필기)
+DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
+ 식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

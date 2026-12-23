@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:겨울공주 군밤축제
+BEGIN:VEVENT
+UID:gunbam-day-20270120@cooking.gadeul
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270125
+SUMMARY:겨울공주 군밤축제
+DESCRIPTION:https://www.balpumnews.com/travel/gongju-winter-roasted-chest
+ nut-festival\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
+ 세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
