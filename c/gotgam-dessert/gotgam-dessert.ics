@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:상주곶감 디저트·다식 경연대회
+BEGIN:VEVENT
+UID:gotgam-dessert-close-20261231@cooking.gadeul
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:접수 마감: 상주곶감 디저트·다식 경연대회
+DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/page/10015/10003.tc?p
+ ageDtlOrdrNo=1&importUrl=%2Fboard%2Fview.tc&boardNo=69&boardMngNo=2\n날
+ 짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

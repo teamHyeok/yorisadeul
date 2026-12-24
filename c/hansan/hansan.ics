@@ -9,8 +9,8 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:접수 시작: 한식조리산업기사 (필기)
-DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -19,8 +19,28 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:접수 마감: 한식조리산업기사 (필기)
-DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hansan-open-20270322@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:접수 시작: 한식조리산업기사 (실기)
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hansan-close-20270325@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:접수 마감: 한식조리산업기사 (실기)
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -29,8 +49,8 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 SUMMARY:접수 시작: 한식조리산업기사 (필기)
-DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -39,8 +59,28 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:접수 마감: 한식조리산업기사 (필기)
-DESCRIPTION:https://www.q-net.or.kr\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hansan-open-20270921@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:접수 시작: 한식조리산업기사 (실기)
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hansan-close-20270924@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:접수 마감: 한식조리산업기사 (실기)
+DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

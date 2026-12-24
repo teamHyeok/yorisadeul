@@ -9,9 +9,8 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270125
 SUMMARY:겨울공주 군밤축제
-DESCRIPTION:https://www.balpumnews.com/travel/gongju-winter-roasted-chest
- nut-festival\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
- 세요.
+DESCRIPTION:https://www.gongjugunbam.com/\n날짜는 바뀔 수 있어요
+ . 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

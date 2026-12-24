@@ -10,7 +10,7 @@ const nextEvery=e=>{const out=[];
  for(const w of e.weekday||[]){const x=new Date(T);x.setDate(x.getDate()+((w-x.getDay())+7)%7);while(e.month&&!e.month.includes(x.getMonth()+1))x.setDate(x.getDate()+7);out.push(x)}
  for(const m of e.day||[])for(let k=0;k<13;k++){const x=new Date(T.getFullYear(),T.getMonth()+k,m);if(x>=T&&x.getDate()===m&&(!e.month||e.month.includes(x.getMonth()+1))){out.push(x);break}}
  return out.sort((a,b)=>a-b)[0]};
-// Same rules as status() in build_site.py. c: state, big and sub: what the reader sees, d: the day it is about, g: group on the first page
+// Same rules as status() in build_site.py. c: state, big and sub: what the reader sees, d: the day it is about, g: group on the first page, same: about the day itself, not about applying
 function st(s){
  if(s.n){const q=s.n.map(x=>({x,e:D(x[1]||x[0]),p:again(D(x[2]||x[0]),s.per||1)})),{x}=q.find(z=>z.e>=T)||q.sort((a,b)=>a.p-b.p)[0];s={...s,d:x,w:x[2]||x[3]||x[4]?[[x[2],x[3],'',x[4]]]:[]}}
  const en=s.en||'접수',on=s.on||'',go=nb(en+' 시작'),stop=nb(en+' 마감');
@@ -20,12 +20,12 @@ function st(s){
  const past=(p,sub,w)=>({c:'past',big:`${p.getMonth()+1}월쯤${w?'<i> '+w+'</i>':''}`,sub,d:p,g:n(p)<=62?'C':''});
  if(s.k==='event'){
   if(!day)return null;
-  if(day<=T&&end>=T)return{c:'open',big:end>day?'지금':'오늘',sub:end>day?`${dt(end)}까지`:dt(day),d:end,g:'A',hot:n(end)<=1};
+  if(day<=T&&end>=T)return{c:'open',big:end>day?'지금':'오늘',sub:end>day?`${dt(end)}까지`:dt(day),d:end,g:'A',hot:n(end)<=1,same:1};
   if(end>=T){const e=w[0]||{};
    if(e.c&&e.c>=T&&(!e.o||e.o<=T))return{c:'open',big:dl(n(e.c)),sub:`${dt(e.c)} ${stop}`,d:e.c,g:'A',hot:n(e.c)<=1,w:stop};
    if(e.o&&e.o>T)return{c:'next',big:`<u>${en} </u>예정`,sub:`${dt(e.o)} ${go}`,d:e.o,g:'B',w:go};
-   return{c:'next',big:dd(n(day)),sub:dt(day)+(on?` ${nb(on)}`:'')+(e.k?` · ${nb(en+' 중')}`:e.c&&e.c<T?` · ${nb(en+' 끝')}`:e.o&&!e.c?` · ${nb(`${e.o.getMonth()+1}월 ${e.o.getDate()}일부터 ${en}`)}`:''),d:day,g:'B'}}
-  const o=w[0]&&w[0].o;return past(again(o||day,per),`지난번 ${ymd(o||day)}`,o?en:'')}
+   return{c:'next',big:dd(n(day)),sub:dt(day)+(on?` ${nb(on)}`:'')+(e.k?` · ${nb(en+' 중')}`:e.c&&e.c<T?` · ${nb(en+' 끝')}`:e.o&&!e.c?` · ${nb(`${e.o.getMonth()+1}월 ${e.o.getDate()}일부터 ${en}`)}`:''),d:day,g:'B',same:1}}
+  const o=w[0]&&w[0].o;return{...past(again(o||day,per),`지난번 ${ymd(o||day)}`,o?en:''),same:!o}}
  const now=w.filter(x=>x.c&&x.c>=T&&(!x.o||x.o<=T)).sort((a,b)=>a.c-b.c)[0];
  if(now)return{c:'open',big:dl(n(now.c)),sub:`${dt(now.c)} 마감${now.p}`,d:now.c,g:'A',hot:n(now.c)<=1,w:'마감'};
  const nx=w.filter(x=>x.o&&x.o>T).sort((a,b)=>a.o-b.o)[0];
@@ -36,10 +36,11 @@ function st(s){
  if(b){const{o,c}=b.x;return past(b.p,'지난번 '+nb(o&&c?`${ymd(o)}~${o.getFullYear()===c.getFullYear()?`${c.getMonth()+1}.${c.getDate()}`:ymd(c)}`:o?`${ymd(o)} 시작`:`${ymd(c)} 마감`))}
  const po=D(s.post);return po?past(again(po,per),`지난\u00a0공고 ${ymd(po)}`):w.length?{c:'always',big:nb(en+' 확인'),sub:nb('공식 안내를 보세요')}:null}
 const rank={open:0,next:1,past:2,always:3},key=r=>r?rank[r.c]*1e5+(r.d?n(r.d):r.c==='open'?9e4:0):4e5;
-const slim=matchMedia('(max-width:900px)').matches,far=d=>d&&n(d)>330;
-for(const e of $$('[data-s]')){const r=e.r=st(JSON.parse(e.dataset.s));if(!r)continue;
- e.classList.remove('open','next','past','always','hot');e.classList.add(r.c);e.classList.toggle('hot',!!r.hot);
- const b=$('[data-b]',e),s=$('[data-u]',e),v=$('[data-v]',e);if(b)b.innerHTML=r.big;if(s)s.textContent=slim&&e.matches('.row')?r.sub.replace(/(20\d\d)년\u00a0/,far(r.d)?'$1.':'').replace(/(\d+)월\u00a0(\d+)일/g,'$1.$2'):r.sub;if(v&&v.matches('small'))v.textContent=r.d&&r.c!=='past'?(far(r.d)?dt:md)(r.d):r.sub}
+const thin=matchMedia('(max-width:900px)'),far=d=>d&&n(d)>330;
+const states=()=>{const slim=thin.matches;for(const e of $$('[data-s]')){const r=e.r=st(JSON.parse(e.dataset.s));if(!r)continue;
+ e.classList.remove('open','next','past','always','hot','same');e.classList.add(r.c);e.classList.toggle('hot',!!r.hot);e.classList.toggle('same',!!r.same);
+ const b=$('[data-b]',e),s=$('[data-u]',e),v=$('[data-v]',e);if(b)b.innerHTML=r.big;if(s)s.replaceChildren(...(slim&&e.matches('.row')?r.sub.replace(/(20\d\d)년\u00a0/,far(r.d)?'$1.':'').replace(/(\d+)월\u00a0(\d+)일/g,'$1.$2'):r.sub).split(' · ').flatMap(x=>[el('span',{textContent:x}),' ']));if(v&&v.matches('small'))v.textContent=r.d&&r.c!=='past'?(far(r.d)?dt:md)(r.d):r.sub}};
+states();thin.onchange=states;      // short dates on a narrow screen, also after turning the phone
 const rows=$$('.row'),up=document.documentElement.dataset.up;
 const sorted=a=>a.sort((x,y)=>key(x.r)-key(y.r));
 for(const l of $$('[data-sort]'))l.append(...sorted([...l.children]));
@@ -86,12 +87,13 @@ const cal=$('#cal');if(cal){const ev=JSON.parse(cal.textContent).map(([a,b,t,h,c
   return out.filter(e=>c===''||e.c===+c).sort((p,q)=>p.a-q.a)};
  const old=$('.agenda details'),lis=a=>a.map(e=>el('li',{className:'c'+e.c},(()=>{const l=el('a',{href:e.h});l.append(el('time',{textContent:`${e.a.getMonth()+1}월 ${e.a.getDate()}일(${W[e.a.getDay()]})${e.b&&e.b>e.a?`~${e.b.getMonth()!==e.a.getMonth()?e.b.getMonth()+1+'월 ':''}${e.b.getDate()}일`:''}`}),el('b',{textContent:e.t}),el('span',{textContent:e.w}));return l})()));
  const list=(a,head)=>{const now=y*12+m===mi(T)&&a.some(e=>(e.b||e.a)>=T),p=now?a.filter(e=>(e.b||e.a)<T):[];$('.agenda .h2').textContent=head;ag.replaceChildren(...lis(a.filter(e=>!p.includes(e))));old.hidden=!p.length;old.open=false;$('summary',old).textContent=`지난 일정 ${p.length}개`;$('ul',old).replaceChildren(...lis(p))};
- const draw=()=>{const a=of(y,m),s=new Date(y,m,1),z=new Date(y,m+1,0);$('.ph h1').textContent=`${y}년 ${m+1}월`;const fut=a.filter(e=>(e.b||e.a)>=T).length;$('.cb p').innerHTML=z<T?`지난 일정 <b>${a.length}</b>개`:`남은 일정 <b>${fut}</b>개${a.length-fut?` · 지난 ${a.length-fut}개`:''}`;
+ const ahead=()=>{const out=[];for(let i=1;i<13&&out.length<6;i++){const k=y*12+m+i,x=Math.floor(k/12),z=k%12;out.push(...of(x,z).filter(e=>e.a>=new Date(x,z,1)))}return out.slice(0,6)};
+ const draw=()=>{const a=of(y,m),s=new Date(y,m,1),z=new Date(y,m+1,0);$('.cb h2').textContent=`${y}년 ${m+1}월`;const fut=a.filter(e=>(e.b||e.a)>=T).length;$('.cb p').innerHTML=z<T?`지난 일정 <b>${a.length}</b>개`:`남은 일정 <b>${fut}</b>개${a.length-fut?` · 지난 ${a.length-fut}개`:''}`;
   const[p,q]=$$('.cb .btn');p.disabled=y*12+m<=lo;q.disabled=y*12+m>=hi;$('span',p).textContent=`${(m+11)%12+1}월`;$('span',q).textContent=`${(m+1)%12+1}월`;
   const cells=[];for(let i=-s.getDay();i<z.getDate()+(6-z.getDay());i++){const d=new Date(y,m,i+1),o=d.getMonth()!==m,t=o?[]:a.filter(e=>on(e,d)),x=el('div',{className:'day'+(o?' out':d<T?' gone':'')+(+d===+T?' now':'')+(t.length?' has':'')},el('b',{textContent:o&&d.getDate()===1?`${d.getMonth()+1}월 1일`:d.getDate()}));
    if(t.length){x.append(el('span',{className:'n',textContent:t.length}),...t.slice(0,3).map(e=>el('a',{href:e.h,className:'c'+e.c},el('span',{},e.t,el('small',{textContent:nth(e,d)})))));if(t.length>3)x.append(el('small',{textContent:`+${t.length-3}개 더`}));x.onclick=v=>{if(v.target.closest('a'))return;list(t,`${m+1}월 ${d.getDate()}일(${W[d.getDay()]})`);$('.agenda').scrollIntoView({block:'nearest'})}}cells.push(x)}
-  g.replaceChildren(...cells);list(a,y*12+m===mi(T)&&fut?`${m+1}월에 남은 일정`:`${m+1}월 일정`);
-  const ly=a.length||z<T?[]:of(y-1,m);$('#calnone').hidden=a.length>0;if(!a.length){$('#calnone').textContent=ly.length?'아직 발표된 날짜가 없어요. 아래는 작년 이맘때 날짜예요.':'이 달에는 정리된 날짜가 없어요.';if(ly.length)list(ly,`${y-1}년 ${m+1}월에는`)}
+  g.replaceChildren(...cells);const nx=y*12+m===mi(T)&&!fut?ahead():[];list(nx.length?[...a,...nx]:a,nx.length?'다음 일정':y*12+m===mi(T)&&fut?`${m+1}월에 남은 일정`:`${m+1}월 일정`);
+  const ly=a.length||nx.length||z<T?[]:of(y-1,m);$('#calnone').hidden=a.length>0||nx.length>0;if(!a.length&&!nx.length){$('#calnone').textContent=ly.length?'아직 발표된 날짜가 없어요. 아래는 작년 이맘때 날짜예요.':'이 달에는 정리된 날짜가 없어요.';if(ly.length)list(ly,`${y-1}년 ${m+1}월에는`)}
   $$('.cb [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===c));try{history.replaceState(null,'',`#${y}-${String(m+1).padStart(2,'0')}`)}catch{}};
  const[p,q]=$$('.cb .btn');const mv=k=>{const i=y*12+m+k;y=Math.floor(i/12);m=i%12;draw()};p.onclick=()=>mv(-1);q.onclick=()=>mv(1);$('.cb .more').onclick=()=>{y=T.getFullYear();m=T.getMonth();draw()};$$('.cb [data-v]').forEach(b=>b.onclick=()=>{c=b.dataset.v;draw()});draw()}
 // opened from a folder instead of a server: a link to a folder has to name its index.html

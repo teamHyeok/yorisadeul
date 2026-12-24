@@ -9,9 +9,8 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270302
 SUMMARY:울진대게와 붉은대게축제
-DESCRIPTION:https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cm
- sCntntsId=1892201\n날짜는 바뀔 수 있어요. 공식 안내를 확
- 인하세요.
+DESCRIPTION:https://www.uljin.go.kr/crab/index.uljin\n날짜는 바뀔 
+ 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

@@ -9,8 +9,9 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:영덕대게축제
-DESCRIPTION:https://www.idaegu.com/news/articleView.html?idxno=667313\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+DESCRIPTION:https://ydstay.kr/stayEvent/detail?category=F&category2=%EC%9
+ 8%81%EB%8D%95&id=165\n날짜는 바뀔 수 있어요. 공식 안내를 
+ 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
