@@ -182,4 +182,15 @@ if(r.width&&(r.right>w+1||r.left<-1))bad.push(`${e.tagName.toLowerCase()}.${e.cl
 else if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&e.clientWidth&&c.overflowX==='visible'&&c.display!=='inline')bad.push(`inside ${e.tagName.toLowerCase()}.${e.className} +${e.scrollWidth-e.clientWidth}px: ${e.textContent.trim().slice(0,40)}`)}
 document.documentElement.dataset.bad=JSON.stringify(bad.slice(0,12))});
 }
+{const h=document.documentElement,did={},ok=location.hostname.replace(/^www\./,'')==='yorisadeul.com'&&!navigator.webdriver&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
+const send=o=>{if(ok)try{fetch('https://stat.teamhyeok.com/s/'+h.dataset.key,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:new URLSearchParams(o)}).catch(()=>{})}catch{}};
+const act=a=>{if(a&&!did[a]){did[a]=1;send({a})}};      // at most once of each kind for a page
+const view=()=>{const how=(performance.getEntriesByType('navigation')[0]||{}).type;if(!ok||how==='back_forward')return;
+let r='',f='',out=how!=='reload';try{r=new URL(document.referrer).hostname;if(r===location.hostname)out=false}catch{}
+try{const d=new Date().toDateString(),s=localStorage.getItem('seen');if(s!==d){localStorage.setItem('seen',d);f=s?'d':'dn'}}catch{}
+send({p:location.pathname,r:out?r:'',f:f+(out?'e':'')+(matchMedia('(pointer:coarse)').matches?'m':'')+(document.querySelector('base')?'x':'')})};
+document.prerendering?document.addEventListener('prerenderingchange',view,{once:true}):view();
+document.addEventListener('click',e=>{const b=e.target.closest('a[href],button');if(!b)return;const is=s=>b.closest(s);
+act(is('[data-share]')?'share':is('button[data-id]')?(b.getAttribute('aria-pressed')==='true'?'save':''):is('button[data-did]')?(b.getAttribute('aria-pressed')==='true'?'did':''):is('.mp')?'map':is('a[download],[data-go=cal],a[href^="webcal:"],a[href*="calendar.google.com"]')?'cal':is('.tool')?'tool':is('.flt,.srt')?'find':is('main')&&!is('.sis')&&/^http/.test(b.protocol)&&b.host!==location.host?'out':'')});
+document.addEventListener('input',e=>act(e.target.closest('.tool')?'tool':e.target.closest('.flt')?'find':''))}
 </script></body></html>
