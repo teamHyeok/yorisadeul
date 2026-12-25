@@ -6,9 +6,9 @@ const n=d=>Math.round((d-T)/864e5),nb=s=>s.replace(/ /g,'\u00a0'),md=d=>nb(`${d.
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,ymd=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,mi=d=>d.getFullYear()*12+d.getMonth();
 const dd=k=>k===0?'오늘':k===1?'내일':`D-${k}`,dl=k=>k<=1?`${dd(k)}<u> 마감</u>`:`D-${k}`;
 const again=(d,per)=>{const x=new Date(d);while(x<T)x.setFullYear(x.getFullYear()+per);return x};
-const nextEvery=e=>{const out=[];
+const nextEvery=e=>{const out=[],s=e.swap||{};
  for(const w of e.weekday||[]){const x=new Date(T);x.setDate(x.getDate()+((w-x.getDay())+7)%7);while(e.month&&!e.month.includes(x.getMonth()+1))x.setDate(x.getDate()+7);out.push(x)}
- for(const m of e.day||[])for(let k=0;k<13;k++){const x=new Date(T.getFullYear(),T.getMonth()+k,m);if(x>=T&&x.getDate()===m&&(!e.month||e.month.includes(x.getMonth()+1))){out.push(x);break}}
+ for(const m of e.day||[])for(let k=-1;k<13;k++){let x=new Date(T.getFullYear(),T.getMonth()+k,m);if(x.getDate()!==m||e.month&&!e.month.includes(x.getMonth()+1))continue;if(s[iso(x)])x=D(s[iso(x)]);if(x>=T){out.push(x);break}}
  return out.sort((a,b)=>a-b)[0]};
 // Same rules as status() in build_site.py. c: state, big and sub: what the reader sees, d: the day it is about, g: group on the first page, same: about the day itself, not about applying, go: open to applications though nobody says until when
 function st(s){
@@ -131,7 +131,7 @@ const cal=$('#cal');if(cal){const ev=JSON.parse(cal.textContent).map(([a,b,t,h,c
  const h=location.hash.match(/^#(\d{4})-(\d\d)$/);if(h){y=+h[1];m=+h[2]-1}
  const lo=Math.min(mi(T),...ev.map(e=>mi(e.a))),hi=Math.max(mi(T)+11,...ev.map(e=>mi(e.b||e.a))),on=(e,d)=>+e.a===+d||e.b&&d>e.a&&d<=e.b&&(e.b-e.a<4.5*864e5||+d===+e.b),nth=(e,d)=>+d===+e.a?e.w:+d===+e.b?'마지막 날':`${Math.round((d-e.a)/864e5)+1}일째`;
  const of=(y,m)=>{const a=new Date(y,m,1),z=new Date(y,m+1,0),out=ev.filter(e=>(e.b||e.a)>=a&&e.a<=z);
-  if(z>=T)for(const r of rep)for(let d=1;d<=z.getDate();d++){const x=new Date(y,m,d);if(x>=T&&((r.every.day||[]).includes(d)||(r.every.weekday||[]).includes(x.getDay()))&&(!r.every.month||r.every.month.includes(m+1)))out.push({a:x,t:r.t,h:r.h,c:r.c,w:`${r.every.time?r.every.time+' ':''}${r.en} 시작`})}
+  if(z>=T)for(const r of rep)for(let d=1;d<=z.getDate();d++){const x=new Date(y,m,d),s=r.every.swap||{};if(x>=T&&(Object.values(s).includes(iso(x))||!s[iso(x)]&&((r.every.day||[]).includes(d)||(r.every.weekday||[]).includes(x.getDay()))&&(!r.every.month||r.every.month.includes(m+1))))out.push({a:x,t:r.t,h:r.h,c:r.c,w:`${r.every.time?r.every.time+' ':''}${r.en} 시작`})}
   return out.filter(e=>c===''||e.c===+c).sort((p,q)=>p.a-q.a)};
  const old=$('.agenda details'),lis=a=>a.map(e=>el('li',{className:'c'+e.c},(()=>{const l=el('a',{href:e.h});l.append(el('time',{textContent:`${e.a.getMonth()+1}월 ${e.a.getDate()}일(${W[e.a.getDay()]})${e.b&&e.b>e.a?`~${e.b.getMonth()!==e.a.getMonth()?e.b.getMonth()+1+'월 ':''}${e.b.getDate()}일`:''}`}),el('b',{textContent:e.t}),el('span',{textContent:e.w}));return l})()));
  const list=(a,head)=>{const now=y*12+m===mi(T)&&a.some(e=>(e.b||e.a)>=T),p=now?a.filter(e=>(e.b||e.a)<T):[];$('.agenda .h2').textContent=head;ag.replaceChildren(...lis(a.filter(e=>!p.includes(e))));old.hidden=!p.length;old.open=false;$('summary',old).textContent=`지난 일정 ${p.length}개`;$('ul',old).replaceChildren(...lis(p))};
