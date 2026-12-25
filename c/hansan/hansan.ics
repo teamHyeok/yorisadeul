@@ -12,6 +12,11 @@ SUMMARY:접수 시작: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 한식조리산업기사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270121@cooking.gadeul
@@ -22,6 +27,11 @@ SUMMARY:접수 마감: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 한식조리산업기사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270322@cooking.gadeul
@@ -32,6 +42,11 @@ SUMMARY:접수 시작: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 한식조리산업기사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270325@cooking.gadeul
@@ -42,6 +57,11 @@ SUMMARY:접수 마감: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 한식조리산업기사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270720@cooking.gadeul
@@ -52,6 +72,11 @@ SUMMARY:접수 시작: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 한식조리산업기사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270723@cooking.gadeul
@@ -62,6 +87,11 @@ SUMMARY:접수 마감: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 한식조리산업기사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270921@cooking.gadeul
@@ -72,6 +102,11 @@ SUMMARY:접수 시작: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 한식조리산업기사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270924@cooking.gadeul
@@ -82,5 +117,10 @@ SUMMARY:접수 마감: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 한식조리산업기사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

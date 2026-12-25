@@ -17,6 +17,12 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
  하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 대한민국 챌린지컵 국제요리 경연
+ 대회
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:challenge-cup-close-20270510@cooking.gadeul
@@ -32,5 +38,11 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
  하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 대한민국 챌린지컵 국제요리 경연
+ 대회
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

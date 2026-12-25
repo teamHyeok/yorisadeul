@@ -12,6 +12,11 @@ SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270108@cooking.gadeul
@@ -22,6 +27,11 @@ SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270113@cooking.gadeul
@@ -32,6 +42,11 @@ SUMMARY:접수 시작: 떡제조기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (필기 빈자리)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270114@cooking.gadeul
@@ -42,6 +57,11 @@ SUMMARY:접수 마감: 떡제조기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (필기 빈자리)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270202@cooking.gadeul
@@ -52,6 +72,11 @@ SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270205@cooking.gadeul
@@ -62,6 +87,11 @@ SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270315@cooking.gadeul
@@ -72,6 +102,11 @@ SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270319@cooking.gadeul
@@ -82,6 +117,11 @@ SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270426@cooking.gadeul
@@ -92,6 +132,11 @@ SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270429@cooking.gadeul
@@ -102,6 +147,11 @@ SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270607@cooking.gadeul
@@ -112,6 +162,11 @@ SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270610@cooking.gadeul
@@ -122,6 +177,11 @@ SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270726@cooking.gadeul
@@ -132,6 +192,11 @@ SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270729@cooking.gadeul
@@ -142,6 +207,11 @@ SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270823@cooking.gadeul
@@ -152,6 +222,11 @@ SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (필기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270826@cooking.gadeul
@@ -162,6 +237,11 @@ SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (필기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20271005@cooking.gadeul
@@ -172,6 +252,11 @@ SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 시작: 떡제조기능사 (실기)
+TRIGGER:PT9H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20271008@cooking.gadeul
@@ -182,5 +267,10 @@ SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
  날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 떡제조기능사 (실기)
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

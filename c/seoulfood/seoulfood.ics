@@ -13,5 +13,10 @@ DESCRIPTION:https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14
  120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
  세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:서울국제식품산업대전
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

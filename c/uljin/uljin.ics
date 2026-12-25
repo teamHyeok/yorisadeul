@@ -12,5 +12,10 @@ SUMMARY:울진대게와 붉은대게축제
 DESCRIPTION:https://www.uljin.go.kr/crab/index.uljin\n날짜는 바뀔 
  수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:울진대게와 붉은대게축제
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

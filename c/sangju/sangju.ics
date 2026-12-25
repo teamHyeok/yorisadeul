@@ -12,5 +12,10 @@ SUMMARY:상주곶감축제
 DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/\n날짜는 바뀔 
  수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:상주곶감축제
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR

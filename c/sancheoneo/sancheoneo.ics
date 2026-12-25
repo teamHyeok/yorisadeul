@@ -12,5 +12,10 @@ SUMMARY:화천산천어축제
 DESCRIPTION:https://www.narafestival.com/01_icenara/\n날짜는 바뀔 
  수 있어요. 공식 안내를 확인하세요.
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:화천산천어축제
+TRIGGER:-PT14H
+END:VALARM
 END:VEVENT
 END:VCALENDAR
