@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:사찰음식전문가
+BEGIN:VEVENT
+UID:temple-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:사찰음식전문가 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.10.19에 접수를 시작했어요.\nhtt
+ ps://www.koreatemplefood.com/program/specialist/specialist-exam/list\n
+ 정리한 쪽: https://yorisadeul.com/c/temple/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:사찰음식전문가 접수 열렸는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

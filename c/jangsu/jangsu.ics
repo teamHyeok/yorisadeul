@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:장수 한우랑사과랑축제
+BEGIN:VEVENT
+UID:jangsu-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:한우랑사과랑 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.9.10에 열렸어요.\nhttps://korean.vi
+ sitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=763974\n정리한 
+ 쪽: https://yorisadeul.com/c/jangsu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:한우랑사과랑 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

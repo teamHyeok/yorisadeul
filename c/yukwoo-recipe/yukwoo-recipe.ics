@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:육우 레시피 공모전
+BEGIN:VEVENT
+UID:yukwoo-recipe-look-2027@cooking.gadeul
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:육우 레시피 공모전 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.5.11에 접수를 시작했어요.\nhttp
+ s://yookoo.ziggleziggle.com/forums/Q0ZDO0R4Q\n정리한 쪽: https://yor
+ isadeul.com/c/yukwoo-recipe/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:육우 레시피 공모전 접수 열렸는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

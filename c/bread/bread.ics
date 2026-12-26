@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:대전 빵축제
+BEGIN:VEVENT
+UID:bread-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+SUMMARY:대전 빵축제 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.10.17에 열렸어요.\nhttps://korean.v
+ isitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=f6a18fe7-6577-4
+ 381-b706-16ee01b02bd8\n정리한 쪽: https://yorisadeul.com/c/bread/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:대전 빵축제 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

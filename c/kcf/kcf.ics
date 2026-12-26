@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:대한민국 국제요리&제과 경연대회
+BEGIN:VEVENT
+UID:kcf-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:국제요리제과 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.2.9에 접수를 시작했어요.\nhttps
+ ://kcf90.com/bbs/board.php?bo_table=competition_notice\n정리한 쪽: h
+ ttps://yorisadeul.com/c/kcf/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:국제요리제과 접수 열렸는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

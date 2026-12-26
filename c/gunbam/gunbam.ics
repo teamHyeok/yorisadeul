@@ -10,8 +10,14 @@ DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270125
 SUMMARY:겨울공주 군밤축제
 DESCRIPTION:https://www.gongjugunbam.com/\n날짜는 바뀔 수 있어요
- . 공식 안내를 확인하세요.
+ . 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.c
+ om/c/gunbam/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:겨울공주 군밤축제
+TRIGGER:-P6DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:겨울공주 군밤축제

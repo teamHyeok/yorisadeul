@@ -11,7 +11,8 @@ DTEND;VALUE=DATE:20270721
 SUMMARY:접수 시작: 양식·중식·일식·제과·제빵 산업기
  사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -28,8 +29,15 @@ DTEND;VALUE=DATE:20270724
 SUMMARY:접수 마감: 양식·중식·일식·제과·제빵 산업기
  사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 양식·중식·일식·제과·제빵 산업
+ 기사 (필기)
+TRIGGER:-P6DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:접수 마감: 양식·중식·일식·제과·제빵 산업
@@ -45,7 +53,8 @@ DTEND;VALUE=DATE:20270922
 SUMMARY:접수 시작: 양식·중식·일식·제과·제빵 산업기
  사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,8 +71,15 @@ DTEND;VALUE=DATE:20270925
 SUMMARY:접수 마감: 양식·중식·일식·제과·제빵 산업기
  사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 양식·중식·일식·제과·제빵 산업
+ 기사 (실기)
+TRIGGER:-P6DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:접수 마감: 양식·중식·일식·제과·제빵 산업

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:서천 홍원항 전어·꽃게축제
+BEGIN:VEVENT
+UID:hongwon-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:홍원항 전어 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.8.22에 열렸어요.\nhttps://korean.vi
+ sitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=141268\n정리한 
+ 쪽: https://yorisadeul.com/c/hongwon/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:홍원항 전어 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

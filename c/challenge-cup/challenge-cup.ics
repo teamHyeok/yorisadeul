@@ -15,7 +15,7 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%EC%9A%94%EB%A6%AC-%EA%B2%BD%EC%97%B0%EB%8C%80%ED%9A%8C-%ED%8E%AB%ED%91
  %B8%EB%93%9C-%EA%B5%AD%EC%A0%9C%EC%9A%94%EB%A6%AC%EA%B2%BD%EC%97%B0%EB%8
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
- 하세요.
+ 하세요.\n정리한 쪽: https://yorisadeul.com/c/challenge-cup/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -36,8 +36,14 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%EC%9A%94%EB%A6%AC-%EA%B2%BD%EC%97%B0%EB%8C%80%ED%9A%8C-%ED%8E%AB%ED%91
  %B8%EB%93%9C-%EA%B5%AD%EC%A0%9C%EC%9A%94%EB%A6%AC%EA%B2%BD%EC%97%B0%EB%8
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
- 하세요.
+ 하세요.\n정리한 쪽: https://yorisadeul.com/c/challenge-cup/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:접수 마감: 대한민국 챌린지컵 국제요리 경연
+ 대회
+TRIGGER:-P13DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:접수 마감: 대한민국 챌린지컵 국제요리 경연

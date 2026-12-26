@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:고원푸드페스타 요리경연
+BEGIN:VEVENT
+UID:gowon-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:고원푸드페스타 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.8.7에 접수를 시작했어요.\nhttps
+ ://www.jinan.go.kr/index.jinan\n정리한 쪽: https://yorisadeul.com/c/
+ gowon/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:고원푸드페스타 접수 열렸는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

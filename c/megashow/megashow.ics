@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:메가쇼 시즌2
+BEGIN:VEVENT
+UID:megashow-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:메가쇼 시즌2 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.11.12에 열렸어요.\nhttps://www.mega
+ show.co.kr/page/index?tpl=sub%2Fmegashow01.html\n정리한 쪽: https://
+ yorisadeul.com/c/megashow/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:메가쇼 시즌2 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

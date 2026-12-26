@@ -11,8 +11,13 @@ DTEND;VALUE=DATE:20270612
 SUMMARY:서울국제식품산업대전
 DESCRIPTION:https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14
  120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
- 세요.
+ 세요.\n정리한 쪽: https://yorisadeul.com/c/seoulfood/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:서울국제식품산업대전
+TRIGGER:-P6DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:서울국제식품산업대전

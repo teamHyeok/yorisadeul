@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:이천쌀문화축제
+BEGIN:VEVENT
+UID:icheon-look-2027@cooking.gadeul
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:이천쌀문화축제 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.10.14에 열렸어요.\nhttps://www.rice
+ festival.or.kr/main/main.php\n정리한 쪽: https://yorisadeul.com/c/ic
+ heon/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:이천쌀문화축제 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

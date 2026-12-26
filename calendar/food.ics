@@ -5,94 +5,101 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:요리사들 축제
 BEGIN:VEVENT
 UID:sancheoneo-day-20270109@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270201
 SUMMARY:화천산천어축제
 DESCRIPTION:https://www.narafestival.com/01_icenara/\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/sancheoneo/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:gunbam-day-20270120@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270125
 SUMMARY:겨울공주 군밤축제
 DESCRIPTION:https://www.gongjugunbam.com/\n날짜는 바뀔 수 있어요
- . 공식 안내를 확인하세요.
+ . 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.c
+ om/c/gunbam/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:yeongdong-day-20270122@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:영동곶감축제
 DESCRIPTION:https://www.ydfesta.com/\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+ 식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/
+ yeongdong/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sangju-day-20270122@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:상주곶감축제
 DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/sangju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uljin-day-20270226@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270302
 SUMMARY:울진대게와 붉은대게축제
 DESCRIPTION:https://www.uljin.go.kr/crab/index.uljin\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/uljin/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:yeongdeok-day-20270325@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:영덕대게축제
 DESCRIPTION:https://ydstay.kr/stayEvent/detail?category=F&category2=%EC%9
  8%81%EB%8D%95&id=165\n날짜는 바뀔 수 있어요. 공식 안내를 
- 확인하세요.
+ 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/yeongdeok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:seoulfood-day-20270608@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270612
 SUMMARY:서울국제식품산업대전
 DESCRIPTION:https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14
  120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
- 세요.
+ 세요.\n정리한 쪽: https://yorisadeul.com/c/seoulfood/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cafeshow-day-20270922@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270926
 SUMMARY:서울카페쇼
 DESCRIPTION:https://www.cafeshow.com\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+ 식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/
+ cafeshow/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:imsil-day-20271008@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271012
 SUMMARY:임실N치즈축제
 DESCRIPTION:https://www.imsilfestival.com/\n날짜는 바뀔 수 있어
- 요. 공식 안내를 확인하세요.
+ 요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeu
+ l.com/c/imsil/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

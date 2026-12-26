@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:서천 동백꽃 주꾸미축제
+BEGIN:VEVENT
+UID:seocheon-jjukkumi-look-2027@cooking.gadeul
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:동백꽃 주꾸미 새 날짜 나왔는지 보기
+DESCRIPTION:지난번에는 2026.3.21에 열렸어요.\nhttps://korean.vi
+ sitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=141641\n정리한 
+ 쪽: https://yorisadeul.com/c/seocheon-jjukkumi/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:동백꽃 주꾸미 새 날짜 나왔는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

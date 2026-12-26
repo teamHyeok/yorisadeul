@@ -10,8 +10,14 @@ DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271012
 SUMMARY:임실N치즈축제
 DESCRIPTION:https://www.imsilfestival.com/\n날짜는 바뀔 수 있어
- 요. 공식 안내를 확인하세요.
+ 요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeu
+ l.com/c/imsil/
 TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:임실N치즈축제
+TRIGGER:-P6DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:임실N치즈축제

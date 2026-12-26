@@ -5,218 +5,239 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:요리사들
 BEGIN:VEVENT
 UID:insect-close-20261228@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:접수 마감: 곤충요리 숏폼 공모전
 DESCRIPTION:https://www.insectcook.com/summary\n날짜는 바뀔 수 있
- 어요. 공식 안내를 확인하세요.
+ 어요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisa
+ deul.com/c/insect/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:gotgam-dessert-close-20261231@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:접수 마감: 상주곶감 디저트·다식 경연대회
 DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/page/10015/10003.tc?p
  ageDtlOrdrNo=1&importUrl=%2Fboard%2Fview.tc&boardNo=69&boardMngNo=2\n날
- 짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정리
+ 한 쪽: https://yorisadeul.com/c/gotgam-dessert/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270105@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270105@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:접수 시작: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270108@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270108@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:접수 마감: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sancheoneo-day-20270109@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270201
 SUMMARY:화천산천어축제
 DESCRIPTION:https://www.narafestival.com/01_icenara/\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/sancheoneo/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270113@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:접수 시작: 떡제조기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270113@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:접수 시작: 조주기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270114@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:접수 마감: 떡제조기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270114@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:접수 마감: 조주기능사 (필기 빈자리)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270118@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:접수 시작: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:gunbam-day-20270120@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270125
 SUMMARY:겨울공주 군밤축제
 DESCRIPTION:https://www.gongjugunbam.com/\n날짜는 바뀔 수 있어요
- . 공식 안내를 확인하세요.
+ . 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.c
+ om/c/gunbam/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270121@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:접수 마감: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:yeongdong-day-20270122@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:영동곶감축제
 DESCRIPTION:https://www.ydfesta.com/\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+ 식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/
+ yeongdong/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sangju-day-20270122@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:상주곶감축제
 DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/sangju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270202@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270202@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:접수 시작: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270205@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270205@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:접수 마감: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uljin-day-20270226@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270302
 SUMMARY:울진대게와 붉은대게축제
 DESCRIPTION:https://www.uljin.go.kr/crab/index.uljin\n날짜는 바뀔 
- 수 있어요. 공식 안내를 확인하세요.
+ 수 있어요. 공식 안내를 확인하세요.\n정리한 쪽: https:/
+ /yorisadeul.com/c/uljin/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challenge-cup-open-20270301@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:접수 시작: 대한민국 챌린지컵 국제요리 경연대
@@ -226,123 +247,133 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%EC%9A%94%EB%A6%AC-%EA%B2%BD%EC%97%B0%EB%8C%80%ED%9A%8C-%ED%8E%AB%ED%91
  %B8%EB%93%9C-%EA%B5%AD%EC%A0%9C%EC%9A%94%EB%A6%AC%EA%B2%BD%EC%97%B0%EB%8
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
- 하세요.
+ 하세요.\n정리한 쪽: https://yorisadeul.com/c/challenge-cup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270315@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270315@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:접수 시작: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270319@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270319@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:접수 마감: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270322@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:접수 시작: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:yeongdeok-day-20270325@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:영덕대게축제
 DESCRIPTION:https://ydstay.kr/stayEvent/detail?category=F&category2=%EC%9
  8%81%EB%8D%95&id=165\n날짜는 바뀔 수 있어요. 공식 안내를 
- 확인하세요.
+ 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/yeongdeok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270325@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:접수 마감: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270426@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270426@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:접수 시작: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270429@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270430
 SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270429@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270430
 SUMMARY:접수 마감: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challenge-cup-close-20270510@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
 SUMMARY:접수 마감: 대한민국 챌린지컵 국제요리 경연대
@@ -352,282 +383,308 @@ DESCRIPTION:https://kofcca.com/competition/?slug=2027-%EB%8C%80%ED%95%9C%
  C%EC%9A%94%EB%A6%AC-%EA%B2%BD%EC%97%B0%EB%8C%80%ED%9A%8C-%ED%8E%AB%ED%91
  %B8%EB%93%9C-%EA%B5%AD%EC%A0%9C%EC%9A%94%EB%A6%AC%EA%B2%BD%EC%97%B0%EB%8
  C%80%ED%9A%8C\n날짜는 바뀔 수 있어요. 공식 안내를 확인
- 하세요.
+ 하세요.\n정리한 쪽: https://yorisadeul.com/c/challenge-cup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270607@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
 SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270607@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
 SUMMARY:접수 시작: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:seoulfood-day-20270608@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270612
 SUMMARY:서울국제식품산업대전
 DESCRIPTION:https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14
  120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
- 세요.
+ 세요.\n정리한 쪽: https://yorisadeul.com/c/seoulfood/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270610@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
 SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270610@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
 SUMMARY:접수 마감: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270720@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 SUMMARY:접수 시작: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sanup-open-20270720@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 SUMMARY:접수 시작: 양식·중식·일식·제과·제빵 산업기
  사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270723@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:접수 마감: 한식조리산업기사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sanup-close-20270723@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:접수 마감: 양식·중식·일식·제과·제빵 산업기
  사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270726@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270726@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:접수 시작: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270729@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270729
 DTEND;VALUE=DATE:20270730
 SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270729@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270729
 DTEND;VALUE=DATE:20270730
 SUMMARY:접수 마감: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20270823@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270823
 DTEND;VALUE=DATE:20270824
 SUMMARY:접수 시작: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20270823@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270823
 DTEND;VALUE=DATE:20270824
 SUMMARY:접수 시작: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20270826@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270826
 DTEND;VALUE=DATE:20270827
 SUMMARY:접수 마감: 떡제조기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20270826@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270826
 DTEND;VALUE=DATE:20270827
 SUMMARY:접수 마감: 조주기능사 (필기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-open-20270921@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:접수 시작: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sanup-open-20270921@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:접수 시작: 양식·중식·일식·제과·제빵 산업기
  사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cafeshow-day-20270922@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270926
 SUMMARY:서울카페쇼
 DESCRIPTION:https://www.cafeshow.com\n날짜는 바뀔 수 있어요. 공
- 식 안내를 확인하세요.
+ 식 안내를 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/
+ cafeshow/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:hansan-close-20270924@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:접수 마감: 한식조리산업기사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2971\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/hansan/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sanup-close-20270924@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:접수 마감: 양식·중식·일식·제과·제빵 산업기
  사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=2972\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/sanup/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-open-20271005@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
 SUMMARY:접수 시작: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-open-20271005@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
 SUMMARY:접수 시작: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:imsil-day-20271008@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271012
 SUMMARY:임실N치즈축제
 DESCRIPTION:https://www.imsilfestival.com/\n날짜는 바뀔 수 있어
- 요. 공식 안내를 확인하세요.
+ 요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisadeu
+ l.com/c/imsil/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tteok-close-20271008@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:접수 마감: 떡제조기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7992\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/tteok/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:joju-close-20271008@cooking.gadeul
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:접수 마감: 조주기능사 (실기)
 DESCRIPTION:https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7916\n
- 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.
+ 날짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정
+ 리한 쪽: https://yorisadeul.com/c/joju/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

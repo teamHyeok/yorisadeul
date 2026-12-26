@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//gadeul//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:단종의 미식제 전국요리경연대회
+BEGIN:VEVENT
+UID:danjong-look-2027@cooking.gadeul
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:단종의 미식제 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.4.6에 접수를 마감했어요.\nhttps
+ ://www.yori.or.kr/page/?pid=food_contest\n정리한 쪽: https://yorisad
+ eul.com/c/danjong/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:단종의 미식제 접수 열렸는지 보기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
