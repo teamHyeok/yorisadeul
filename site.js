@@ -147,6 +147,8 @@ const sets=(a,k)=>k?a.flatMap((x,i)=>sets(a.slice(i+1),k-1).map(s=>[x,...s])):[[
 const pick=S=>{const r=rows.map((e,i)=>S.every(o=>o.rows[i])),m=(ex||[]).map((y,j)=>{if(S.every(o=>o.name[j]))return[3];if(S.every(o=>o.near[j]))return[2];if(!S.every(o=>o.near[j]||o.far[j]))return 0;const l=y.w.split('\n').find(l=>{const f=flat(l);return S.some(o=>o.r.test(f))&&S.every(o=>o.near[j]||o.r.test(f))});return l?[1,l]:0});return{S,r,m,n:r.includes(true)||m.some(Boolean)}};
 const ask=()=>{if(!F.q.trim())return null;const[M,O]=parts(F.q).map(a=>a.map(test));let R=pick(M);
  for(let k=M.length-1;k>0&&!R.n;k--)for(const S of sets(M,k).sort((a,b)=>long(b)-long(a))){const q=pick(S);if(q.n){R={...q,part:1};break}}
+ // one word that is nowhere: what begins like it, else what ends like it (감자탕: 감자, 탕수육: 수육)
+ if(!R.n)for(const{raw:x}of M){if(x.length<3||/[ㄱ-ㅎ|\w]/.test(x))continue;let g;for(let i=x.length-1;i>1&&!g;i--)g=[x.slice(0,i),x.slice(-i)].map(test).find(o=>o.any);if(g){R={...pick([g]),part:1};break}}
  const at=[...R.S,...O].map(o=>o.raw).filter(x=>rows.some(e=>e.dataset.r===x));R.O=O;R.own=new Map(rows.map((e,i)=>[e,R.r[i]?(at.length&&!at.includes(e.dataset.r)?-3:0)+(R.S.every(o=>o.r.test(e.nm??=flat(e.dataset.n)))?4:R.S.every(o=>o.r.test(e.hd??=flat(e.dataset.t.split('‖')[0])))?2:0)+O.filter(o=>o.rows[i]).length/2:0]));return R};
 // what the site has besides the items: guides, tools, themes, dishes, books (find/more.json, read when something is typed)
 let sent4=0;
