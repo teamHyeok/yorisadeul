@@ -9,9 +9,9 @@ DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270612
 SUMMARY:서울국제식품산업대전
-DESCRIPTION:https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14
- 120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 확인하
- 세요.\n정리한 쪽: https://yorisadeul.com/c/seoulfood/
+DESCRIPTION:킨텍스\nhttps://seoulfood.kotra.or.kr/fairContents.do?FAIR
+ MENU_IDX=14120&hl=KOR\n날짜는 바뀔 수 있어요. 공식 안내를 
+ 확인하세요.\n정리한 쪽: https://yorisadeul.com/c/seoulfood/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
