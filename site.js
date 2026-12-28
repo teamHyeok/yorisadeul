@@ -81,12 +81,6 @@ for(const dialog of $$('[role="dialog"]')){
  })
 }
 //]
-//[ data-deadline=
-for(const t of $$('time[data-deadline]')){
- const end=t.dateTime;
- if(end.includes('T')?Date.now()>Date.parse(end):D(end)<T)t.prepend(el('b',{textContent:'마감 지남 · '}))
-}
-//]
 const firstPaint=Date.now();
 let redraw=()=>{},F=null,refind=()=>{};states();thin.onchange=()=>{states();redraw()};      // short dates on a narrow screen, also after turning the phone
 const rows=$$('.row'),up=document.documentElement.dataset.up;
@@ -283,10 +277,13 @@ const showPins=()=>{
   const box=shelf.closest('.own');box.hidden=!$(':scope > div:not([hidden])',box);
  }
 };
-function changePin(p,title){
+// Notify the optional counter only after a real addition. No title, URL or ID leaves this handler.
+const savedAction=(event,kind='save')=>{if(event?.isTrusted)document.dispatchEvent(new Event('hobby:'+kind))};
+function changePin(p,title,event){
  const before=pins(),old=before.find(([k])=>k===p),next=before.filter(([k])=>k!==p);
  if(title)next.unshift([p,title]);
  try{localStorage.setItem(pinKey,JSON.stringify(next))}catch{toast('이 기기에 저장할 수 없어요. 브라우저 설정과 저장 공간을 확인해 주세요.',false);return false}
+ if(title&&!old)savedAction(event);
  if(title)stock([],[p]);
  if(title&&eventDates&&!eventDates.hidden){
   if(eventDates.matches('details'))eventDates.open=true;
@@ -300,7 +297,7 @@ function changePin(p,title){
  }
  return true
 }
-if(pinPage)pinPage.onclick=()=>changePin(pinPage.dataset.pin,pinPage.getAttribute('aria-pressed')==='true'?'':$('main h1').textContent.trim());
+if(pinPage)pinPage.onclick=e=>changePin(pinPage.dataset.pin,pinPage.getAttribute('aria-pressed')==='true'?'':$('main h1').textContent.trim(),e);
 showPins();
 const syncSaved=()=>{
  if(document.activeElement?.matches('#my .ctl input')){deferred=true;return}
@@ -314,14 +311,16 @@ addEventListener('storage',e=>{
 addEventListener('focusout',()=>{if(deferred)setTimeout(syncSaved,0)});
 addEventListener('pageshow',e=>{if(e.persisted){syncSaved();showPins();syncLeft();syncToday()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id],button[data-did]');if(b){const i=b.dataset.id||b.dataset.did,to=list&&list.getAttribute('aria-label');
-  const on=b.getAttribute('aria-pressed')!=='true';
+  const on=b.getAttribute('aria-pressed')!=='true';let added=false;
   if(!keep(()=>{
+   added=on&&!(b.dataset.did?signed(i):saved.includes(i));
    if(on&&!saved.includes(i))saved.push(i);
    if(b.dataset.did){
     const h=held((b.closest('[data-s]')||$('.stbox[data-s]')||{}).s);
     mark(i,on?{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0,...(b.dataset.stay&&!mine[i]?.w?{w:b.dataset.stay}:{})}:{a:0,z:0})
    }else if(!on)saved=saved.filter(x=>x!==i)
   }))return;
+  if(added)savedAction(e,b.dataset.did?'did':'save');
   if(on){stock([i]);toast(`‘${to}’에 ${b.dataset.did?'표시해 뒀어요':'저장했어요'}`)}else $('.toast')?.remove();
   paint();refreshSaved();if(F&&F.st==='saved')refind();redraw(i);return}
  const s=e.target.closest('[data-share]');if(s){const o={title:s.dataset.t||document.title,url:new URL(s.dataset.share||'',location.href.split('#')[0]).href};if(navigator.share)navigator.share(o).catch(()=>{});else navigator.clipboard?.writeText(o.url).then(()=>{const t=$('span',s);if(t){const was=t.textContent;t.textContent='주소를 복사했어요';setTimeout(()=>t.textContent=was,1800)}})}});
@@ -715,11 +714,13 @@ const my=$('#my');if(my){const pool=$('#pool'),by={},say=$('.mt p'),got=$('#got'
   const new_=sent.map(x=>x.replace('*','')).filter(i=>!saved.includes(i));got.hidden=!new_.length;if(new_.length){$('p',got).textContent=`보내온 목록에 ${new_.length}개가 있어요.`;$('.rows',got).append(...new_.map(i=>by[i]))}
   const k=saved.filter(i=>by[i]).length;$('#mynone').hidden=k>0||new_.length>0;$('#mt').hidden=!k};
  const clear=()=>{sent=[];try{history.replaceState(null,'',location.pathname)}catch{}redraw()};addEventListener('hashchange',()=>{sent=hash();redraw()});
- const[add,shut]=$$('button',got).filter(b=>!b.closest('.row'));add.onclick=()=>{
+ const[add,shut]=$$('button',got).filter(b=>!b.closest('.row'));add.onclick=e=>{
+  let added=false;
   if(!keep(()=>{for(const x of sent){
    const i=x.replace('*','');if(saved.includes(i))continue;
-   saved.push(i);if(x!==i){const h=held(by[i].s);mark(i,{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0})}
+   saved.push(i);added=true;if(x!==i){const h=held(by[i].s);mark(i,{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0})}
   }}))return;
+  if(added)savedAction(e);
   paint();clear()
  };shut.onclick=clear;
  $('[data-go=send]').onclick=()=>{const u=location.href.split('#')[0]+'#l='+saved.filter(i=>by[i]).map(i=>i+(signed(i)?'*':'')).join('.');if(navigator.share)navigator.share({title:document.title,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>say.textContent='목록 주소를 복사했어요. 나에게 보내 두거나 친구에게 주세요.')};
@@ -829,6 +830,65 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
   else if(!e.children.length&&e.scrollWidth>e.clientWidth+2&&e.clientWidth&&c.overflowX==='visible'&&c.display!=='inline')bad.push(`inside ${e.tagName.toLowerCase()}.${e.className} +${e.scrollWidth-e.clientWidth}px: ${e.textContent.trim().slice(0,40)}`)}
  document.documentElement.dataset.bad=JSON.stringify(bad.slice(0,12))});
 }
+//[ data-show-through=
+;(()=>{
+ const refresh=()=>{
+  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10)
+  for(const el of document.querySelectorAll('[data-show-through]'))el.hidden=el.dataset.showThrough<today
+  for(const list of document.querySelectorAll('[data-expiring-list]'))list.hidden=!list.querySelector('[data-show-through]:not([hidden])')
+ }
+ refresh()
+ addEventListener('pageshow',refresh)
+ document.addEventListener('visibilitychange',refresh)
+})();
+//]
+
+//[ id="season-cook"
+;(()=>{
+ const box=document.getElementById('season-cook'),m=new Date().getMonth()+1;
+ if(!box)return;
+ box.querySelector('h2 span').textContent=m+'월';
+ for(const group of box.querySelectorAll('tbody'))group.hidden=+group.dataset.month!==m
+})();
+//]
+//[ id="refunds"
+;(()=>{
+ const box=document.getElementById('refunds'),open=document.getElementById('refund-open'),past=document.getElementById('refund-past');
+ if(!box||!open||!past)return;
+ const rows=Array.from(box.querySelectorAll('tbody tr'),row=>({
+  row,times:[...row.querySelectorAll('time')],fees:[...row.cells[2].querySelectorAll('span:not(.nw)')]
+ }));
+ let timer;
+ const refresh=()=>{
+  const now=Date.now(),today=new Date(now+9*36e5),active=[],ended=[];
+  for(const entry of rows){
+   const left=entry.times.filter(t=>+t.dataset.deadline>now);
+   entry.times.forEach((time,i)=>{
+    const gone=+time.dataset.deadline<=now;
+    time.querySelector('b').hidden=!gone;
+    time.hidden=entry.fees[i].hidden=gone&&left.length>0
+   });
+   entry.cutoff=+(left[0]||entry.times.at(-1)).dataset.deadline;
+   (left.length?active:ended).push(entry)
+  }
+  active.sort((a,b)=>a.cutoff-b.cutoff);
+  ended.sort((a,b)=>b.cutoff-a.cutoff);
+  for(const [panel,list] of [[open,active],[past,ended]]){
+   const body=panel.querySelector('tbody');
+   list.forEach(({row},i)=>{if(body.rows[i]!==row)body.insertBefore(row,body.rows[i]||null)});
+   panel.hidden=!list.length
+  }
+  document.getElementById('refund-empty').hidden=!!active.length;
+  document.getElementById('refund-asof').textContent='한국 시간 '+today.getUTCFullYear()+'년 '+(today.getUTCMonth()+1)+'월 '+today.getUTCDate()+'일 기준이에요. 마감 시각이 없으면 대회 공지를 확인하세요.';
+  past.querySelector('summary span').textContent=ended.length;
+  clearTimeout(timer);
+  timer=setTimeout(refresh,Math.min(864e5-(now+9*36e5)%864e5,active.length?active[0].cutoff-now:864e5)+10)
+ };
+ refresh();
+ addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})();
+//]
 
 // How often pages are read, told to our own server and to nobody else (kit/SITE.md, 'Who reads the pages'). No cookie and no number for the reader:
 // the day this device last opened the site stays here, only 'first time today' is sent. Whoever asks not to be tracked is not counted
@@ -840,6 +900,24 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
   try{const d=new Date().toDateString(),s=localStorage.getItem('seen');if(s!==d){localStorage.setItem('seen',d);f=s?'d':'dn'}}catch{}
   send({p:location.pathname,r:out?r:'',f:f+(out?'e':'')+(matchMedia('(pointer:coarse)').matches?'m':'')+(document.querySelector('base')?'x':'')})};
  document.prerendering?document.addEventListener('prerenderingchange',view,{once:true}):view();
- document.addEventListener('click',e=>{const b=e.target.closest('a[href],button');if(!b)return;const is=s=>b.closest(s);
-  act(is('[data-share]')?'share':is('button[data-id]')?(b.getAttribute('aria-pressed')==='true'?'save':''):is('button[data-did]')?(b.getAttribute('aria-pressed')==='true'?'did':''):is('.mp')?'map':is('a[download],[data-go=cal],a[href^="webcal:"],a[href*="calendar.google.com"]')?'cal':is('.tool')?'tool':is('.flt,.srt')?'find':is('main')&&!is('.sis,.kin')&&/^http/.test(b.protocol)&&b.host!==location.host?'out':'')});
- document.addEventListener('input',e=>act(e.target.closest('.tool')?'tool':e.target.closest('.flt')?'find':''))}
+ if(ok){
+  // The writers know whether the change succeeded. These events have no data.
+  for(const kind of ['save','did','tool'])document.addEventListener('hobby:'+kind,()=>act(kind));
+  // Catch controls before a redraw detaches them. Ignore scripted clicks and restored fields.
+  const on=(type,read)=>document.addEventListener(type,e=>{if(e.isTrusted)act(read(e.target))},true);
+  on('click',target=>{
+   const b=target.closest('a[href],button');if(!b)return;
+   const is=s=>b.closest(s);
+   if(is('[data-share],[data-go=send]'))return 'share';
+   if(is('button[data-id],button[data-did],button[data-pin],#rsv,#rless,#rmore'))return;
+   if(is('.mp'))return 'map';
+   if(is('a[download]'))return /\.ics$/i.test(b.download)||/\.ics$/i.test(b.pathname)?'cal':'';
+   if(is('[data-go=cal],.cal-file,#ical,#ical2,#tocal')||b.protocol==='webcal:'||b.hostname==='calendar.google.com')return 'cal';
+   if(is('button')&&is('.tool,.ck2'))return 'tool';
+   if(is('.flt,.srt'))return 'find';
+   if(is('main')&&!is('.sis,.kin')&&/^https?:$/.test(b.protocol)&&b.host!==location.host)return 'out'
+  });
+  const field=x=>x.closest('.tool')?'tool':x.closest('.flt,.srch,#guide-search,#row-search,#camp-area,#rfl')?'find':'';
+  on('input',field);on('change',field);
+  on('submit',x=>x.closest('.srch')?'find':'')
+ }}

@@ -246,6 +246,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .alt{grid-column:1/-1;display:inline-flex;align-items:center;gap:4px;justify-self:start;margin-top:8px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ink3)}.alt:hover{text-decoration-color:currentColor}
 .stbox button,.act button{border:0;background:none;display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:0}.stbox button{min-height:36px;padding-inline:6px;margin-top:-6px}
 .card{border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px;margin-top:14px}
+.card table.num caption{padding:16px 0 8px;text-align:left;font-size:14px;font-weight:700}.card table.num+.sub{margin:10px 0 0;font-size:14px}
+.card table.num a,.card .sub a{text-decoration:underline;text-underline-offset:3px}.card .num small{display:block;color:var(--ink3);font-weight:400}
 .card dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
 .card dl>div{grid-column:1/-1;line-height:1.5}.card dl>.half{grid-column:auto}
 .card dt{font-size:13.5px;color:var(--ink3);font-weight:500}.card dd{font-size:16px;font-weight:600}.card dd a{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}.card dd a:hover{text-decoration-color:currentColor}
@@ -424,3 +426,11 @@ td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:f
 .read .now{margin:0 0 2px}.now b{font-weight:750}.fq.m12.with{margin-top:12px;margin-bottom:20px}.fq.m12 a{font-variant-numeric:tabular-nums}.fq.m12 a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}@media(max-width:760px){.fq.m12.with{flex-wrap:wrap;overflow:visible;margin-top:6px;margin-bottom:8px}}
 .read .fq.with+.dsh>.gh:first-child{margin-top:30px}
 @media print{.read .wrap td,.read .wrap th{padding-block:1.7mm}.read tr{break-inside:avoid}}
+
+/* this site only */
+.season-dishes h2.gh{margin-top:22px}
+.season-dishes table.num :is(th,td):nth-child(2){text-align:left}
+.season-dishes table.num :is(th,td):last-child{text-align:right;white-space:nowrap}
+.season-dishes td a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4;font-weight:700;text-underline-offset:4px}
+.season-dishes table.num td{padding-block:3px}
+.season-dishes .fine2{margin-top:10px}
