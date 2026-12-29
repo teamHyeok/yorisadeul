@@ -23,6 +23,11 @@ function st(s,nowMs=Date.now()){
  const upcoming=d=>{if(!d)return false;const t=kst['o'+iso(d)];return t==null?d>T:nowMs<t};
  const closed=d=>{if(!d)return false;const t=kst['c'+iso(d)];return t==null?d<T:nowMs>=t};
  if(s.off){const x=D(s.off[0]),a=s.n||(s.d?[s.d]:[]);if(!a.length||x>=T&&!a.some(y=>D(y[1]||y[0])>=T))return{c:'past',big:s.off[1],sub:dt(x)+nb('에는 열리지 않아요'),d:x,g:'',hot:x>=T,off:x>=T}}      // called off
+ if(s.areas&&s.n){
+  const today=iso(T),end=r=>r[1]||r[0],now=s.n.filter(r=>r[0]<=today&&today<=end(r)),later=s.n.filter(r=>r[0]>today);
+  const sub=[now.length&&'진행 중 '+now.length+'곳',later.length&&'예정 '+later.length+'곳'].filter(Boolean).join(' · ');
+  return{c:now.length?'open':later.length?'next':'past',big:'지역별 일정 '+s.n.length+'개',sub:sub||'모든 지역 행사 종료',g:now.length?'A':later.length?'B':'',d:D(now.map(end).sort()[0]||later[0]?.[0]||s.n.map(end).sort().pop()),same:1}
+ }
  if(s.n){const shut=x=>closed(D(x[3])),q=s.n.map(x=>({x,e:D(x[1]||x[0])})),f=q.find(z=>z.e>=T),{x}=f&&shut(f.x)&&q.find(z=>z.e>=T&&!shut(z.x)&&z.x.slice(2).some(Boolean))||f||q.sort((a,b)=>b.e-a.e||D(b.x[0])-D(a.x[0]))[0];s={...s,d:x,w:x[2]||x[3]||x[4]?[[x[2],x[3],'',x[4]]]:[]}}
  const en=s.en||'접수',on=s.on||'',go=nb(s.openLabel||en+' 시작'),stop=nb(en+' 마감'),tm=(f,d)=>{const t=(s.at||{})[f+iso(d)];return t?nb(t)+' ':''};
  if(s.every){const q=turn(s.every,T,upcoming,closed);if(q){const k=n(q.x);return q.w?{c:'next',big:dd(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${nb(q.w)}`,d:q.x,g:'B',hot:k<=1,w:nb(q.w)}:{c:'open',big:dl(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${stop}`,d:q.x,g:'A',hot:k<=1,w:stop}}
@@ -60,7 +65,7 @@ const rank={open:0,next:1,past:2,always:3},key=r=>r?rank[r.c]*1e5+(r.go?5e4:0)+(
 const thin=matchMedia('(max-width:900px)'),far=d=>d&&n(d)>330;
 const states=()=>{const slim=thin.matches,ms=Date.now();for(const e of $$('[data-s]')){const r=e.r=st(e.s=JSON.parse(e.dataset.s),ms);if(!r)continue;
  e.classList.remove('open','next','past','always','hot','same');e.classList.add(r.c);e.classList.toggle('hot',!!r.hot);e.classList.toggle('same',!!r.same);
- const b=$('[data-b]',e),s=$('[data-u]',e),v=$('[data-v]',e);if(b)b.innerHTML=r.big;if(s)s.replaceChildren(...(slim&&e.matches('.row')?r.sub.replace(/(20\d\d)년\u00a0/,far(r.d)?'$1.':'').replace(/(\d+)월\u00a0(\d+)일/g,'$1.$2'):r.sub+(r.also&&!e.matches('.row')?' · '+r.also:'')).split(' · ').flatMap(x=>[el('span',{textContent:x}),' ']));if(v&&v.matches('small'))v.textContent=r.d&&r.c!=='past'?(far(r.d)?dt:md)(r.d):r.sub}};
+ const b=$('[data-b]',e),s=$('[data-u]',e),v=$('[data-v]',e);if(b)b.innerHTML=r.big;if(s)s.replaceChildren(...(slim&&e.matches('.row')?r.sub.replace(/(20\d\d)년\u00a0/,far(r.d)?'$1.':'').replace(/(\d+)월\u00a0(\d+)일/g,'$1.$2'):r.sub+(r.also&&!e.matches('.row')?' · '+r.also:'')).split(' · ').flatMap(x=>[el('span',{textContent:x}),' ']));if(v&&v.matches('small'))v.textContent=!e.s.areas&&r.d&&r.c!=='past'?(far(r.d)?dt:md)(r.d):r.sub}};
 for(const t of $$('td[data-z]'))if(D(t.dataset.z)<T)t.prepend('지난번 ');
 //[ role="dialog"
 // Full-screen tools also need to work when the browser declines full screen.
@@ -122,6 +127,7 @@ const keep=update=>{
 const signed=i=>saved.includes(i)&&(mine[i]||{}).a,goes=i=>{const m=mine[i]||{};return m.a&&m.a!==1&&m.z&&D(m.a)<=T&&D(m.z)>=T&&D(m.z)};      // goes: something of several days that has begun, and its last day
 const mark=(i,o)=>{const m={...mine[i],...o};for(const k in m)if(!m[k])delete m[k];if(Object.keys(m).length)mine[i]=m;else delete mine[i]};
 const note=(i,o)=>keep(()=>mark(i,o));
+const terms=root=>JSON.parse((root.matches('button[data-id]')?root:$('button[data-id]',root))?.dataset.watch||'{}');
 //[ id="row-search"
 {
  const panel=$('#row-search'),input=$('input',panel),info=$('p',panel),wrap=panel.nextElementSibling;
@@ -314,16 +320,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-id],
   const on=b.getAttribute('aria-pressed')!=='true';let added=false;
   if(!keep(()=>{
    added=on&&!(b.dataset.did?signed(i):saved.includes(i));
-   if(on&&!saved.includes(i))saved.push(i);
+   if(on&&!saved.includes(i)){
+    saved.push(i);
+    mark(i,{watch:terms(b.closest('.row,.side')||b)})
+   }
    if(b.dataset.did){
     const h=held((b.closest('[data-s]')||$('.stbox[data-s]')||{}).s);
     mark(i,on?{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0,...(b.dataset.stay&&!mine[i]?.w?{w:b.dataset.stay}:{})}:{a:0,z:0})
-   }else if(!on)saved=saved.filter(x=>x!==i)
+   }else if(!on){saved=saved.filter(x=>x!==i);mark(i,{watch:null})}
   }))return;
   if(added)savedAction(e,b.dataset.did?'did':'save');
   if(on){stock([i]);toast(`‘${to}’에 ${b.dataset.did?'표시해 뒀어요':'저장했어요'}`)}else $('.toast')?.remove();
   paint();refreshSaved();if(F&&F.st==='saved')refind();redraw(i);return}
- const s=e.target.closest('[data-share]');if(s){const o={title:s.dataset.t||document.title,url:new URL(s.dataset.share||'',location.href.split('#')[0]).href};if(navigator.share)navigator.share(o).catch(()=>{});else navigator.clipboard?.writeText(o.url).then(()=>{const t=$('span',s);if(t){const was=t.textContent;t.textContent='주소를 복사했어요';setTimeout(()=>t.textContent=was,1800)}})}});
+ const s=e.target.closest('[data-share]');if(!s)return;
+ const url=new URL(s.dataset.share||location.pathname,location.href).href;
+ const copy=async()=>{
+  try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요.',false)}
+  catch{window.prompt('주소를 복사해 주세요.',url)}
+ };
+ if(navigator.share)navigator.share({title:s.dataset.t||document.title,url}).catch(err=>{if(err.name!=='AbortError')copy()});
+ else copy()
+});
+for(const button of $$('.pinbar [data-share]'))button.hidden=false;
 // Select the old number on entry, but never refocus a field after the reader
 // has moved on, or select the first digit they have just typed.
 addEventListener('focusin',e=>{
@@ -693,6 +711,33 @@ if(flt){const p=new URLSearchParams(location.search);F={};for(const k of['q','x'
 //[ id="my"
 // the reader's own list (my/): what to do, what is signed up for, what will come round again, what is over
 const my=$('#my');if(my){const pool=$('#pool'),by={},say=$('.mt p'),got=$('#got');for(const e of rows)by[e.dataset.id]=e;
+ // Prefer the first value the reader saved. Older saved lists start on their first visit here.
+ const changes=$('#changes',my),changeList=$('ul',changes);
+ const differences=()=>{
+  const seed=saved.filter(i=>by[i]&&!mine[i]?.watch);
+  if(seed.length)keep(()=>{for(const i of seed)if(saved.includes(i)&&!mine[i]?.watch)mark(i,{watch:terms(by[i])})});
+  changeList.replaceChildren();
+  for(const i of saved){
+   const row=by[i],was=mine[i]?.watch;
+   if(!row||!was||typeof was!=='object')continue;
+   const now=terms(row),lines=el('div');
+   for(const name of new Set([...Object.keys(was),...Object.keys(now)])){
+    if(was[name]===now[name])continue;
+    lines.append(el('p',{},el('b',{textContent:name+' '}),el('del',{textContent:was[name]||'정보 없음'}),' → ',el('strong',{textContent:now[name]||'확인 필요'})))
+   }
+   if(!lines.childElementCount)continue;
+   const confirm=el('button',{type:'button',className:'lk',textContent:'확인했어요'});
+   confirm.onclick=()=>{
+    if(!note(i,{watch:now}))return;
+    differences();
+    ($('button',changes)||$('[data-go=cal]',my))?.focus({preventScroll:true})
+   };
+   const li=el('li',{},el('a',{href:link(row),textContent:nick(row)}),lines);
+   if(row.hasAttribute('data-i'))li.append(el('a',{href:'../c/'+i+'/'+i+'.ics',download:i+'.ics',textContent:'새 달력 받기'}));
+   li.append(confirm);changeList.append(li)
+  }
+  changes.hidden=!changeList.childElementCount
+ };
  const hash=()=>((location.hash.match(/^#l=([\w.*-]+)$/)||[])[1]||'').split('.').filter(x=>by[x.replace('*','')]);let sent=hash();
  const field=(i,k,p)=>{const x=el('input',{value:(mine[i]||{})[k]||'',maxLength:90,...p});x.setAttribute('aria-label',p.placeholder||'가는 날');x.dataset.field=k;
   const store=()=>{const ok=note(i,{[k]:x.value.trim()});x.toggleAttribute('data-unsaved',!ok);if(ok&&k==='w')redraw()};
@@ -712,13 +757,14 @@ const my=$('#my');if(my){const pool=$('#pool'),by={},say=$('.mt p'),got=$('#got'
    $('.when',e).hidden=!!a||g==='todo'||g==='wait'||e.dataset.e==='day';const rd=$('.rd',e);if(rd)rd.hidden=g!=='done';p[g].push([w?+D(w):e.r&&e.r.d?+e.r.d:9e15,e])}
   for(const g in p){const s=$(`[data-g=${g}]`,my);s.hidden=!p[g].length;$('h2 small',s).textContent=p[g].length;$('.rows',s).append(...p[g].sort((x,y)=>g==='past'?y[0]-x[0]:g==='todo'?key(x[1].r)-key(y[1].r):x[0]-y[0]).map(x=>x[1]))}
   const new_=sent.map(x=>x.replace('*','')).filter(i=>!saved.includes(i));got.hidden=!new_.length;if(new_.length){$('p',got).textContent=`보내온 목록에 ${new_.length}개가 있어요.`;$('.rows',got).append(...new_.map(i=>by[i]))}
+  differences();
   const k=saved.filter(i=>by[i]).length;$('#mynone').hidden=k>0||new_.length>0;$('#mt').hidden=!k};
  const clear=()=>{sent=[];try{history.replaceState(null,'',location.pathname)}catch{}redraw()};addEventListener('hashchange',()=>{sent=hash();redraw()});
  const[add,shut]=$$('button',got).filter(b=>!b.closest('.row'));add.onclick=e=>{
   let added=false;
   if(!keep(()=>{for(const x of sent){
    const i=x.replace('*','');if(saved.includes(i))continue;
-   saved.push(i);added=true;if(x!==i){const h=held(by[i].s);mark(i,{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0})}
+   saved.push(i);mark(i,{watch:terms(by[i])});added=true;if(x!==i){const h=held(by[i].s);mark(i,{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0})}
   }}))return;
   if(added)savedAction(e);
   paint();clear()
@@ -842,6 +888,37 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
  document.addEventListener('visibilitychange',refresh)
 })();
 //]
+//[ id="poem-week"
+;(()=>{
+ const box=document.getElementById('poem-week'),rows=[...box.querySelectorAll('li')];
+ const draw=()=>{
+  let marks={};try{marks=JSON.parse(localStorage.getItem('wrote'))||{}}catch{}
+  const wrote=new Set(Object.values(marks).flatMap(s=>typeof s==='string'?s.split(', '):[]));
+  for(const row of rows){
+   const done=wrote.has(row.dataset.title);
+   row.classList.toggle('wrote',done);
+   row.querySelector('a:last-child').textContent=done?'✓ 썼어요':'보며 쓰기'
+  }
+  const left=rows.filter(row=>!row.classList.contains('wrote'));
+  box.querySelector('[role=status]').textContent=left.length?
+   (7-left.length)+' / 7편 · 다음은 「'+left[0].dataset.title+'」이에요.':'일곱 편을 다 썼어요.'
+ };
+ draw();addEventListener('pageshow',draw);addEventListener('storage',draw)
+})();
+//]
+//[ id="book-sheet"
+;(()=>{
+ const toolbar=document.getElementById('book-sheet'),paper=document.getElementById('book-paper'),choice=toolbar.querySelector('select');
+ toolbar.hidden=false;
+ const finish=()=>{document.body.classList.remove('printing-book');paper.hidden=true};
+ addEventListener('afterprint',finish);
+ toolbar.querySelector('button').onclick=()=>{
+  const [title,writer]=paper.querySelectorAll('b');
+  title.textContent=choice.value;writer.textContent=choice.selectedOptions[0]?.dataset.writer||'';
+  paper.hidden=false;document.body.classList.add('printing-book');window.print()
+ }
+})();
+//]
 
 //[ id="season-cook"
 ;(()=>{
@@ -879,6 +956,7 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
    panel.hidden=!list.length
   }
   document.getElementById('refund-empty').hidden=!!active.length;
+  document.getElementById('refund-print').hidden=!active.length;
   document.getElementById('refund-asof').textContent='한국 시간 '+today.getUTCFullYear()+'년 '+(today.getUTCMonth()+1)+'월 '+today.getUTCDate()+'일 기준이에요. 마감 시각이 없으면 대회 공지를 확인하세요.';
   past.querySelector('summary span').textContent=ended.length;
   clearTimeout(timer);
@@ -887,6 +965,100 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
  refresh();
  addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})();
+//]
+//[ data-plan-calendar
+;(()=>{
+ const scope=document.querySelector('[data-plan-calendar]');
+ if(!scope)return;
+ // Both reminders are deliberately set to 09:00 KST (= 00:00 UTC).
+ // They never set the official deadline or upload the user's chosen date.
+ const stamp=ms=>new Date(ms).toISOString().slice(0,10);
+ const utc=day=>Date.parse(day+'T00:00:00Z');
+ const literal=t=>t.replace(/[\\,;]/g,c=>'\\'+c).replace(/\r?\n/g,'\\n');
+ const encoder=new TextEncoder();
+ const fold=line=>{
+  let out='',size=0;
+  for(const ch of line){
+   const n=encoder.encode(ch).length;
+   if(size+n>75){out+='\r\n ';size=1}
+   out+=ch;size+=n
+  }
+  return out
+ };
+ const setFile=(link,day,id)=>{
+  if(link.dataset.ready===day)return;
+  if(link.hasAttribute('href'))URL.revokeObjectURL(link.href);
+  const d=day.replaceAll('-',''),title=literal(link.dataset.summary);
+  const rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//gadeul//KO','CALSCALE:GREGORIAN',
+   'BEGIN:VEVENT','UID:'+id+'-'+d+'@'+location.hostname,
+   'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),
+   'DTSTART:'+d+'T000000Z','DTEND:'+d+'T001000Z','SUMMARY:'+title,
+   'DESCRIPTION:'+literal(link.dataset.note),'TRANSP:TRANSPARENT',
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:PT0S','END:VALARM',
+   'END:VEVENT','END:VCALENDAR',''];
+  link.href=URL.createObjectURL(new Blob([rows.map(fold).join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+  link.dataset.ready=day
+ };
+ const alarms=[...scope.querySelectorAll('[data-remind]')],printButton=scope.querySelector('#refund-print');
+ const input=scope.querySelector('input[type=date]'),download=scope.querySelector('#wh-download');
+ if(printButton)printButton.onclick=()=>window.print();
+ let timer;
+ const refresh=()=>{
+  const now=Date.now();let until=864e5-now%864e5;
+  alarms.forEach(link=>{
+   const day=link.dataset.remind,left=utc(day)-now;
+   link.hidden=left<=0;
+   if(left>0){setFile(link,day,link.dataset.race);until=Math.min(until,left)}
+  });
+  if(printButton){
+   scope.querySelector('#alarm-help').hidden=!alarms.some(link=>!link.hidden)
+  }
+  if(input){
+   input.min=stamp(now+864e5);
+   const valid=/^\d{4}-\d{2}-\d{2}$/.test(input.value)&&input.validity.valid&&utc(input.value)>now;
+   download.hidden=!valid;
+   if(valid)setFile(download,input.value,'working-holiday');
+   else if(download.hasAttribute('href')){
+    URL.revokeObjectURL(download.href);
+    download.removeAttribute('href');
+    delete download.dataset.ready
+   }
+   scope.querySelector('#wh-warning').textContent=input.value&&!valid?'한국 시간으로 오전 9시가 지나지 않은 날짜를 골라 주세요.':''
+  }
+  clearTimeout(timer);timer=setTimeout(refresh,until+20)
+ };
+ if(input){
+  input.closest('label').hidden=false;
+  input.addEventListener('input',e=>{refresh();if(e.isTrusted)document.dispatchEvent(new Event('hobby:tool'))});
+  input.addEventListener('change',refresh)
+ }
+ refresh();addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})();
+//]
+//[ id="wh-ready"
+;(()=>{
+ const rows=[...document.querySelectorAll('#wh-ready input[type=checkbox]')];
+ const msg=document.getElementById('wh-status'),key='wh-ready-417-v1';
+ if(!msg)return;
+ const show=()=>{msg.textContent=rows.filter(i=>i.checked).length+' / '+rows.length+'개 확인 · 체크만 이 기기에 저장돼요.'};
+ const load=()=>{
+  try{
+   const checked=JSON.parse(localStorage.getItem(key)||'[]');
+   for(const box of rows)box.checked=Array.isArray(checked)&&checked.includes(box.value);
+   show()
+  }catch{msg.textContent='이 기기에서 저장한 표시를 불러올 수 없어요.'}
+ };
+ rows.forEach(box=>box.addEventListener('change',e=>{
+  if(e.isTrusted)document.dispatchEvent(new Event('hobby:tool'));
+  try{
+   localStorage.setItem(key,JSON.stringify(rows.filter(i=>i.checked).map(i=>i.value)));
+   show();
+   if(e.isTrusted&&box.checked)document.dispatchEvent(new Event('hobby:save'))
+  }catch{msg.textContent='저장 공간을 쓸 수 없어 지금 화면에서만 체크돼요.'}
+ }));
+ load();addEventListener('storage',e=>{if(e.key===key||e.key===null)load()})
 })();
 //]
 

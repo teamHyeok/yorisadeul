@@ -4,17 +4,6 @@ PRODID:-//gadeul//KO
 CALSCALE:GREGORIAN
 X-WR-CALNAME:요리사들
 BEGIN:VEVENT
-UID:insect-close-20261228@cooking.gadeul
-DTSTAMP:20261226T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:접수 마감: 곤충요리 숏폼 공모전
-DESCRIPTION:https://www.insectcook.com/summary\n날짜는 바뀔 수 있
- 어요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisa
- deul.com/c/insect/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:gotgam-dessert-close-20261231@cooking.gadeul
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231

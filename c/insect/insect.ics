@@ -4,24 +4,19 @@ PRODID:-//gadeul//KO
 CALSCALE:GREGORIAN
 X-WR-CALNAME:곤충요리 숏폼 공모전
 BEGIN:VEVENT
-UID:insect-close-20261228@cooking.gadeul
+UID:insect-look-2027@cooking.gadeul
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:접수 마감: 곤충요리 숏폼 공모전
-DESCRIPTION:https://www.insectcook.com/summary\n날짜는 바뀔 수 있
- 어요. 공식 안내를 확인하세요.\n정리한 쪽: https://yorisa
- deul.com/c/insect/
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:곤충요리 숏폼 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.12.8에 접수를 시작했어요.\nhttp
+ s://www.insectcook.com/summary\n정리한 쪽: https://yorisadeul.com/c/
+ insect/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:접수 마감: 곤충요리 숏폼 공모전
-TRIGGER:-P13DT15H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:접수 마감: 곤충요리 숏폼 공모전
-TRIGGER:-PT14H
+DESCRIPTION:곤충요리 숏폼 접수 열렸는지 보기
+TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -426,6 +426,14 @@ td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:f
 .read .now{margin:0 0 2px}.now b{font-weight:750}.fq.m12.with{margin-top:12px;margin-bottom:20px}.fq.m12 a{font-variant-numeric:tabular-nums}.fq.m12 a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}@media(max-width:760px){.fq.m12.with{flex-wrap:wrap;overflow:visible;margin-top:6px;margin-bottom:8px}}
 .read .fq.with+.dsh>.gh:first-child{margin-top:30px}
 @media print{.read .wrap td,.read .wrap th{padding-block:1.7mm}.read tr{break-inside:avoid}}
+.pinbar .path{min-width:0}.pinbar button{flex:none;min-width:44px}.pinbar button[data-share]{margin-right:0}
+@media(max-width:480px){.pinbar button[data-share] span{display:none}.pinbar{gap:3px}.pinbar .path span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+#changes{padding:18px 20px;margin:12px 0 22px;border:1px solid var(--line2);border-radius:14px;background:var(--sunk);overflow-wrap:anywhere}
+#changes h2{font-size:19px}#changes ul{list-style:none;margin:0;padding:0}
+#changes li{padding-top:12px;border-top:1px solid var(--line2);margin-top:12px;font-size:15px}
+#changes li>a:first-child{display:block;font-weight:700;margin:0 0 8px}
+#changes li>a:not(:first-child),#changes .lk{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+#changes del{color:var(--ink2)}#changes strong{color:var(--brand)}
 
 /* this site only */
 .season-dishes h2.gh{margin-top:22px}
