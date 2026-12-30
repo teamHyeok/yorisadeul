@@ -30,8 +30,8 @@ function st(s,nowMs=Date.now()){
  }
  if(s.n){const shut=x=>closed(D(x[3])),q=s.n.map(x=>({x,e:D(x[1]||x[0])})),f=q.find(z=>z.e>=T),{x}=f&&shut(f.x)&&q.find(z=>z.e>=T&&!shut(z.x)&&z.x.slice(2).some(Boolean))||f||q.sort((a,b)=>b.e-a.e||D(b.x[0])-D(a.x[0]))[0];s={...s,d:x,w:x[2]||x[3]||x[4]?[[x[2],x[3],'',x[4]]]:[]}}
  const en=s.en||'접수',on=s.on||'',go=nb(s.openLabel||en+' 시작'),stop=nb(en+' 마감'),tm=(f,d)=>{const t=(s.at||{})[f+iso(d)];return t?nb(t)+' ':''};
- if(s.every){const q=turn(s.every,T,upcoming,closed);if(q){const k=n(q.x);return q.w?{c:'next',big:dd(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${nb(q.w)}`,d:q.x,g:'B',hot:k<=1,w:nb(q.w)}:{c:'open',big:dl(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${stop}`,d:q.x,g:'A',hot:k<=1,w:stop}}
-  const x=nextEvery(s.every,T),k=n(x),g=s.mon,m=x.getMonth(),was=(m+11)%12+1;return{c:'next',big:dd(k),sub:`${dt(x)} ${s.every.time?nb(s.every.time)+' ':''}${g?nb((m+g)%12+1+'월분')+' ':''}${go}`,d:x,g:'B',hot:k<=1,w:go,also:g&&(!s.every.month||s.every.month.includes(was))?nb((was-1+g)%12+1+'월분은 지금 예약 중'):''}}
+ if(s.every){const draw=x=>s.draw?(x.getMonth()+1)%12+1+'월 숙박분 ':'',q=turn(s.every,T,upcoming,closed);if(q){const k=n(q.x);return q.w?{c:'next',big:dd(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${nb(q.w)}`,d:q.x,g:'B',hot:k<=1,w:nb(q.w)}:{c:'open',big:dl(k),sub:`${dt(q.x)} ${q.t?nb(q.t)+' ':''}${draw(q.x)}${stop}`,d:q.x,g:'A',hot:k<=1,w:draw(q.x)+stop}}
+  const x=nextEvery(s.every,T),k=n(x),g=s.mon,m=x.getMonth(),was=(m+11)%12+1;return{c:'next',big:dd(k),sub:`${dt(x)} ${s.every.time?nb(s.every.time)+' ':''}${g?nb((m+g)%12+1+'월분')+' ':draw(x)}${go}`,d:x,g:'B',hot:k<=1,w:draw(x)+go,also:g&&(!s.every.month||s.every.month.includes(was))?nb((was-1+g)%12+1+'월분은 지금 예약 중'):''}}
  if(s.roll&&s.nx&&D(s.nx[0])>=T){const x=D(s.nx[0]);return{c:'past',big:`${x.getMonth()+1}월쯤`,sub:nb(s.nx[1]),d:x,g:n(x)<=62?'C':''}}
  if(s.roll){const w={1:'정해진 마감 없음',2:'거의 매주 열려요'}[s.roll]||s.roll;return{c:'always',big:/매주/.test(w)?'매주':'언제나',sub:nb(w)}}
  const w=(s.w||[]).map(([o,c,p,k])=>({o:D(o),c:D(c),p:p?` · ${p}`:'',k:k&&!c&&D(k)>=T})),day=D(s.d&&s.d[0]),end=D(s.d&&s.d[1])||day,per=s.per||1;
@@ -128,6 +128,20 @@ const signed=i=>saved.includes(i)&&(mine[i]||{}).a,goes=i=>{const m=mine[i]||{};
 const mark=(i,o)=>{const m={...mine[i],...o};for(const k in m)if(!m[k])delete m[k];if(Object.keys(m).length)mine[i]=m;else delete mine[i]};
 const note=(i,o)=>keep(()=>mark(i,o));
 const terms=root=>JSON.parse((root.matches('button[data-id]')?root:$('button[data-id]',root))?.dataset.watch||'{}');
+//[ href="../../tool/#needle=
+{
+ // Keep country-specific sizes as strings: UK 0, 00 and 000 are different.
+ const panel=$('#row-search');
+ if(panel)panel.needleLookup=q=>{
+  const match=/^(일본|미국|영국|jp|us|uk)(?:호수|사이즈|no\.?|#)?(\d+(?:\.\d+)?(?:1⁄2)?)(?:호|mm)?$/.exec(q);
+  if(!match)return null;
+  const column={일본:1,jp:1,미국:2,us:2,영국:3,uk:3}[match[1]];
+  const size=s=>s.replace(/(?:호|mm)$/,'').replace(/1⁄2$/,'.5');
+  if(q.endsWith('mm'))return cells=>cells[column]===match[2]+'mm';
+  return cells=>!cells[column].endsWith('mm')&&size(cells[column])===size(match[2])
+ };
+}
+//]
 //[ id="row-search"
 {
  const panel=$('#row-search'),input=$('input',panel),info=$('p',panel),wrap=panel.nextElementSibling;
@@ -136,16 +150,17 @@ const terms=root=>JSON.parse((root.matches('button[data-id]')?root:$('button[dat
  const mm=$('th',wrap).textContent.includes('mm');
  const update=()=>{
   const q=fold(input.value),diameter=mm&&/^(\d+(?:\.\d+)?)mm$/.exec(q);
-  const exact=q&&rows.some(x=>x.cells[0]===q);
+  const needle=panel.needleLookup?.(q),exact=q&&rows.some(x=>x.cells[0]===q);
   let n=0;
   for(const {row,cells} of rows){
-   const match=!q||(diameter?Number(cells[0].replace(/^레이스/,''))===Number(diameter[1]):
+   const match=!q||(needle?needle(cells):diameter?Number(cells[0].replace(/^레이스/,''))===Number(diameter[1]):
     exact?cells[0]===q:cells.some(t=>t.includes(q)));
    row.hidden=!match;
+   if(panel.needleLookup)row.classList.toggle('needle-hit',!!q&&match);
    if(match)n++
   }
   wrap.hidden=n===0;info.hidden=!q;
-  $('[role=status]',info).textContent=n?rows.length+'개 중 '+n+'개':'표에 없어요. 다른 말로 찾아보세요.';
+  $('[role=status]',info).textContent=n?rows.length+'개 중 '+n+'개'+(needle?' · 굵기를 눌러 게이지 계산':''):'표에 없어요. 다른 말로 찾아보세요.';
  };
  const reset=()=>{input.value='';update();input.focus()};
  input.addEventListener('input',update);
@@ -285,6 +300,52 @@ const showPins=()=>{
 };
 // Notify the optional counter only after a real addition. No title, URL or ID leaves this handler.
 const savedAction=(event,kind='save')=>{if(event?.isTrusted)document.dispatchEvent(new Event('hobby:'+kind))};
+//[ data-sif-options=
+{
+ const box=$('[data-sif-options]'),info=JSON.parse(box.dataset.sifOptions),buttons=$$('[data-sif-save]',box);
+ const purposes=()=>saved.includes('sif')&&mine.sif?.roles?.edition===info.edition?mine.sif.roles:{};
+ const row=box.closest('.row'),did=$('[data-did="sif"] span'),original=did?.textContent;
+ const names={artist:'부스 일정',viewer:'관람권 일정'};
+ refreshSaved=()=>{
+  const roles=purposes();
+  for(const b of buttons){
+   const role=b.dataset.sifSave,on=!!roles[role];
+   b.setAttribute('aria-pressed',on);
+   b.textContent=names[role]+(on?' 저장 해제':' 저장');
+   b.hidden=false
+  }
+  if(did)did.textContent=roles.artist&&!roles.viewer?'부스 신청했어요':roles.artist?'갈 거예요':original;
+  if(row){
+   const active=Object.keys(names).filter(k=>roles[k]);
+   $('.gi:not([data-sif-options])',row).hidden=!!active.length;
+   box.hidden=!active.length;
+   box.replaceChildren(...active.map(k=>el('span',{textContent:info[k],className:'sif-line'})))
+  }
+ };
+ refreshSaved();
+ for(const b of buttons)b.addEventListener('click',event=>{
+  const role=b.dataset.sifSave,on=b.getAttribute('aria-pressed')!=='true';
+  let added=false;
+  if(!keep(()=>{
+   const selected=purposes(),roles={edition:info.edition,auto:!saved.includes('sif'),...selected,[role]:on};
+   added=on&&!selected[role];
+   if(!roles.artist&&!roles.viewer){
+    mark('sif',{roles:null});
+    if(roles.auto&&!signed('sif')){
+     saved=saved.filter(i=>i!=='sif');
+     mark('sif',{watch:null})
+    }
+   }else{
+    if(!saved.includes('sif')){saved.push('sif');mark('sif',{watch:terms($('.side'))})}
+    mark('sif',{roles})
+   }
+  }))return;
+  if(added){savedAction(event);stock(['sif'])}
+  paint();refreshSaved();
+  toast(names[role]+(on?'을 저장했어요.':' 저장을 해제했어요.'),on)
+ })
+}
+//]
 function changePin(p,title,event){
  const before=pins(),old=before.find(([k])=>k===p),next=before.filter(([k])=>k!==p);
  if(title)next.unshift([p,title]);
@@ -327,7 +388,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-id],
    if(b.dataset.did){
     const h=held((b.closest('[data-s]')||$('.stbox[data-s]')||{}).s);
     mark(i,on?{a:h?h[0]:1,z:h&&h[1]!==h[0]?h[1]:0,...(b.dataset.stay&&!mine[i]?.w?{w:b.dataset.stay}:{})}:{a:0,z:0})
-   }else if(!on){saved=saved.filter(x=>x!==i);mark(i,{watch:null})}
+   }else if(!on){saved=saved.filter(x=>x!==i);mark(i,{watch:null,roles:null})}
   }))return;
   if(added)savedAction(e,b.dataset.did?'did':'save');
   if(on){stock([i]);toast(`‘${to}’에 ${b.dataset.did?'표시해 뒀어요':'저장했어요'}`)}else $('.toast')?.remove();
@@ -416,7 +477,7 @@ const hs=$('#hs');if(hs){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.tes
  const say=()=>{if(!read('hs:'+KEY,0)&&(been.c>1||mybox&&!mybox.hidden||$('#my')&&saved.length)&&matchMedia('(pointer:coarse)').matches&&!matchMedia('(display-mode:standalone),(display-mode:minimal-ui)').matches&&(ask||ios)){put.hidden=!ask;$('span',hs).textContent=ask?'인터넷이 끊겨도 열어 본 쪽은 볼 수 있어요.':'사파리 아래쪽 공유 버튼을 누르고 ‘홈 화면에 추가’를 고르세요.';hs.hidden=false}},no=()=>{hs.hidden=true;try{localStorage.setItem('hs:'+KEY,1)}catch{}};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;say()});addEventListener('appinstalled',no);put.onclick=()=>{ask&&ask.prompt();no()};shut.onclick=no;say()}
 // one thing a day
-const dy=$('#today'),syncToday=()=>{if(!dy)return;const L=JSON.parse($('script',dy).textContent),i=-n(D(dy.dataset.from)),x=L[(i%L.length+L.length)%L.length],[a,b]=$$('a',dy);$('strong',a).textContent=x[0];$('span',a).textContent=x[1];a.href=b.href=x[2];dy.hidden='once'in dy.dataset&&!L[i]||Object.entries(read('left:'+KEY,{})).some(([p,v])=>x[2].startsWith(p)&&v&&Array.isArray(v[0])&&v[0].some(y=>y[0]===iso(T)&&!y[2]))};
+const dy=$('#today'),syncToday=()=>{if(!dy)return;const tools=JSON.parse($('.o-go')?.dataset.t||'{}'),L=JSON.parse($('script',dy).textContent),i=-n(D(dy.dataset.from)),x=L[(i%L.length+L.length)%L.length],[a,b]=$$('a',dy);$('strong',a).textContent=x[0];$('span',a).textContent=x[1];a.href=b.href=x[2];dy.hidden='once'in dy.dataset&&!L[i]||Object.entries(read('left:'+KEY,{})).some(([p,v])=>Object.prototype.hasOwnProperty.call(tools,p)&&x[2].startsWith(p)&&v&&Array.isArray(v[0])&&v[0].some(y=>y[0]===iso(T)&&!y[2]))};
 syncToday();
 function updateLists(){
 const tick=$('.tick');if(tick){const now=r=>['지금','오늘'].includes(r.big),at=e=>now(e.r)?+T:+e.r.d;let a=sorted([...opened]).filter(e=>e.r.d&&!e.r.go&&n(e.r.d)<=31);const only=a.length>=5;if(!only)a=[...opened,...coming].filter(e=>e.r.d).sort((x,y)=>at(x)-at(y));a=a.slice(0,16);
@@ -888,22 +949,47 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
  document.addEventListener('visibilitychange',refresh)
 })();
 //]
-//[ id="poem-week"
+//[ id="stay-filter"
 ;(()=>{
- const box=document.getElementById('poem-week'),rows=[...box.querySelectorAll('li')];
- const draw=()=>{
-  let marks={};try{marks=JSON.parse(localStorage.getItem('wrote'))||{}}catch{}
-  const wrote=new Set(Object.values(marks).flatMap(s=>typeof s==='string'?s.split(', '):[]));
+ const box=document.getElementById('stay-filter'),day=box.querySelector('#stay-day'),week=box.querySelector('#stay-week')
+ const rows=document.querySelectorAll('#stay-prices tbody tr')
+ const refresh=e=>{
+  const sat=day.value==='토'
+  week.parentElement.hidden=!sat
+  if(!sat)week.value=''
+  let count=0
   for(const row of rows){
-   const done=wrote.has(row.dataset.title);
-   row.classList.toggle('wrote',done);
-   row.querySelector('a:last-child').textContent=done?'✓ 썼어요':'보며 쓰기'
+   const weeks=row.dataset.saturdays
+   row.hidden=!!(day.value&&weeks&&(!sat||!weeks.includes(week.value)))
+   if(!row.hidden)count++
   }
-  const left=rows.filter(row=>!row.classList.contains('wrote'));
-  box.querySelector('[role=status]').textContent=left.length?
-   (7-left.length)+' / 7편 · 다음은 「'+left[0].dataset.title+'」이에요.':'일곱 편을 다 썼어요.'
- };
- draw();addEventListener('pageshow',draw);addEventListener('storage',draw)
+  box.querySelector('[role=status]').textContent=count+'개 과정 · 빈방은 각 과정에서 확인하세요.'
+  if(e.type==='change'&&e.isTrusted)document.dispatchEvent(new Event('hobby:tool'))
+ }
+ box.addEventListener('change',refresh)
+ addEventListener('pageshow',refresh)
+ refresh({});box.hidden=false
+})();
+//]
+//[ href="../seosi/" aria-current="page"
+;(()=>{
+ const verse=document.querySelector('.vs.big li>p'),read=verse?.parentElement.querySelector('a[href$="&r"]');
+ if(!read)return;
+ const intro=document.createElement('div'),first=document.createElement('a');
+ intro.id='line-start';intro.className='noprint';
+ intro.textContent='시에서 원하는 줄을 누르면 그 줄부터 필사할 수 있어요.';
+ first.href=read.href;first.textContent='첫 줄부터 필사하기';
+ intro.append(first);verse.closest('.vs').before(intro);
+ // Blank lines count in the sheet's position but not in its visible line number.
+ let at=0,n=0;
+ for(const node of [...verse.childNodes]){
+  if(node.nodeName==='BR'){at++;continue}
+  if(!node.textContent.trim())continue;
+  const link=document.createElement('a');
+  link.href=read.href+'&line='+at;link.className='poem-line';
+  link.setAttribute('aria-label',(++n)+'번째 줄부터 필사 · '+node.textContent);
+  node.replaceWith(link);link.append(node)
+ }
 })();
 //]
 //[ id="book-sheet"
@@ -932,13 +1018,16 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
 ;(()=>{
  const box=document.getElementById('refunds'),open=document.getElementById('refund-open'),past=document.getElementById('refund-past');
  if(!box||!open||!past)return;
+ const filter=document.getElementById('refund-filter'),mine=document.getElementById('refund-saved');
  const rows=Array.from(box.querySelectorAll('tbody tr'),row=>({
+  save:row.querySelector('button[data-id]'),
   row,times:[...row.querySelectorAll('time')],fees:[...row.cells[2].querySelectorAll('span:not(.nw)')]
  }));
  let timer;
  const refresh=()=>{
   const now=Date.now(),today=new Date(now+9*36e5),active=[],ended=[];
   for(const entry of rows){
+   entry.row.hidden=mine.checked&&entry.save?.getAttribute('aria-pressed')!=='true';
    const left=entry.times.filter(t=>+t.dataset.deadline>now);
    entry.times.forEach((time,i)=>{
     const gone=+time.dataset.deadline<=now;
@@ -953,15 +1042,26 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
   for(const [panel,list] of [[open,active],[past,ended]]){
    const body=panel.querySelector('tbody');
    list.forEach(({row},i)=>{if(body.rows[i]!==row)body.insertBefore(row,body.rows[i]||null)});
-   panel.hidden=!list.length
+   panel.hidden=!list.some(entry=>!entry.row.hidden)
   }
-  document.getElementById('refund-empty').hidden=!!active.length;
-  document.getElementById('refund-print').hidden=!active.length;
+  const count=list=>list.filter(entry=>!entry.row.hidden).length;
+  const left=count(active),done=count(ended),empty=document.getElementById('refund-empty');
+  filter.querySelector('[role=status]').textContent=(mine.checked?'저장한 대회 중 ':'전체 대회 중 ')+'기한이 남은 '+left+'곳 · 마감이 빠른 순';
+  empty.hidden=!!left;
+  empty.textContent=mine.checked&&!done?'이 표에 저장한 대회가 없어요. 체크를 풀고 대회 이름 옆에서 저장하세요.':'환불 마감이 남은 대회가 없어요.';
+  document.getElementById('refund-print').hidden=!left;
+  box.dispatchEvent(new Event('refundchange'));
   document.getElementById('refund-asof').textContent='한국 시간 '+today.getUTCFullYear()+'년 '+(today.getUTCMonth()+1)+'월 '+today.getUTCDate()+'일 기준이에요. 마감 시각이 없으면 대회 공지를 확인하세요.';
-  past.querySelector('summary span').textContent=ended.length;
+  past.querySelector('summary span').textContent=done;
   clearTimeout(timer);
   timer=setTimeout(refresh,Math.min(864e5-(now+9*36e5)%864e5,active.length?active[0].cutoff-now:864e5)+10)
  };
+ filter.hidden=false;
+ for(const span of box.querySelectorAll('.refund-save'))span.hidden=false;
+ mine.onchange=e=>{refresh();if(e.isTrusted)document.dispatchEvent(new Event('hobby:tool'))};
+ // The shared save handler paints these controls before the filter runs.
+ document.addEventListener('click',e=>{if(e.target.closest('#refunds button[data-id]'))refresh()});
+ addEventListener('storage',e=>{if(e.key==='saved:running'||e.key===null)refresh()});
  refresh();
  addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
@@ -1001,8 +1101,9 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
   link.dataset.ready=day
  };
  const alarms=[...scope.querySelectorAll('[data-remind]')],printButton=scope.querySelector('#refund-print');
+ const help=()=>{scope.querySelector('#alarm-help').hidden=!alarms.some(link=>!link.closest('[hidden]'))};
  const input=scope.querySelector('input[type=date]'),download=scope.querySelector('#wh-download');
- if(printButton)printButton.onclick=()=>window.print();
+ if(printButton){printButton.onclick=()=>window.print();scope.addEventListener('refundchange',help)}
  let timer;
  const refresh=()=>{
   const now=Date.now();let until=864e5-now%864e5;
@@ -1011,9 +1112,7 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
    link.hidden=left<=0;
    if(left>0){setFile(link,day,link.dataset.race);until=Math.min(until,left)}
   });
-  if(printButton){
-   scope.querySelector('#alarm-help').hidden=!alarms.some(link=>!link.hidden)
-  }
+  if(printButton)help();
   if(input){
    input.min=stamp(now+864e5);
    const valid=/^\d{4}-\d{2}-\d{2}$/.test(input.value)&&input.validity.valid&&utc(input.value)>now;
@@ -1039,6 +1138,16 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
 //]
 //[ id="wh-ready"
 ;(()=>{
+ const route=document.getElementById('wh-route');
+ const switchRoute=e=>{
+  const first=route.value==='first';
+  document.getElementById('wh-first').hidden=!first;
+  document.getElementById('wh-return').hidden=first;
+  if(e?.type==='change'&&e.isTrusted)document.dispatchEvent(new Event('hobby:tool'))
+ };
+ route.addEventListener('change',switchRoute);
+ addEventListener('pageshow',switchRoute);
+ switchRoute();route.parentElement.hidden=false;
  const rows=[...document.querySelectorAll('#wh-ready input[type=checkbox]')];
  const msg=document.getElementById('wh-status'),key='wh-ready-417-v1';
  if(!msg)return;
@@ -1081,7 +1190,7 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
    const b=target.closest('a[href],button');if(!b)return;
    const is=s=>b.closest(s);
    if(is('[data-share],[data-go=send]'))return 'share';
-   if(is('button[data-id],button[data-did],button[data-pin],#rsv,#rless,#rmore'))return;
+   if(is('button[data-id],button[data-did],button[data-pin],#rless,#rmore'))return;
    if(is('.mp'))return 'map';
    if(is('a[download]'))return /\.ics$/i.test(b.download)||/\.ics$/i.test(b.pathname)?'cal':'';
    if(is('[data-go=cal],.cal-file,#ical,#ical2,#tocal')||b.protocol==='webcal:'||b.hostname==='calendar.google.com')return 'cal';

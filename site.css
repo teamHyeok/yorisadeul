@@ -435,6 +435,9 @@ td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:f
 #changes li>a:not(:first-child),#changes .lk{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
 #changes del{color:var(--ink2)}#changes strong{color:var(--brand)}
 
+#my .gi[data-sif-options]:not([hidden]){display:block;color:var(--ink);font-weight:600}
+#my .sif-line{display:block}
+
 /* this site only */
 .season-dishes h2.gh{margin-top:22px}
 .season-dishes table.num :is(th,td):nth-child(2){text-align:left}
