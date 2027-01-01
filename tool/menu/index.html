@@ -224,7 +224,8 @@ const light=()=>{const b=but(lit?'화면 켜 두는 중':'화면 켜 두기',()=
 const mon=T.getMonth()+1,opts=()=>({m:+Z.m,h:Z.h,s:Z.s,x:Z.x,v:Z.v,n:+Z.n||2,mo:Z.mon||mon,b:Z.b,c:+Z.c,a:day(Z.d)||T});
 const meta=d=>`${took(d.m)} · ${HOT[d.h]}`,list=d=>d.i.filter(i=>i.on).map(i=>i.n.replace(/^\S+용 | \S+용$|\(.*/g,'')).join(', ');
 // for how many people, beside the ingredients; what was open stays open
-const folk=n=>{const set=k=>{const v=Math.min(12,Math.max(1,n+k)),y=scrollY,H=[...document.querySelectorAll('.hd[open]')].map(x=>x.dataset.dish);if(got)got.n=v;else{Z.n=v;F.n.value=v}draw();for(const i of H){const x=document.querySelector(`.hd[data-dish="${i}"]`);if(x)x.open=true}scrollTo(0,y);tock()},b=(t,k,w)=>{const x=but(t,()=>set(k),'btn');x.setAttribute('aria-label',w);return x};return el('span','ppl',b('−',-1,'한 명 줄이기'),el('b','',`${n}인분`),b('+',1,'한 명 늘리기'))};
+const portionChanged=e=>{if(e.isTrusted)document.dispatchEvent(new Event('hobby:portion'))};
+const folk=n=>{const set=(k,e)=>{const v=Math.min(12,Math.max(1,n+k)),y=scrollY,H=[...document.querySelectorAll('.hd[open]')].map(x=>x.dataset.dish);if(v===n)return;if(got)got.n=v;else{Z.n=v;F.n.value=v}draw();portionChanged(e);for(const i of H){const x=document.querySelector(`.hd[data-dish="${i}"]`);if(x)x.open=true}scrollTo(0,y);tock()},b=(t,k,w)=>{const x=but(t,e=>set(k,e),'btn');x.setAttribute('aria-label',w);return x};return el('span','ppl',b('−',-1,'한 명 줄이기'),el('b','',`${n}인분`),b('+',1,'한 명 늘리기'))};
 // the picture of a dish, for those that have one; without a connection it goes away again
 const PIC=new Set(D.map(d=>d.id)),photo=(d,gone)=>{const i=new Image(1200,900);i.onerror=gone;i.src=`../../img/${d.id}.webp`;return i},drawn=d=>{if(!PIC.has(d.id))return[];const i=photo(d,()=>i.parentNode?.remove());i.alt=d.n+' 그림';return[el('figure','rp noprint',i)]},thumb=(d,c='tn')=>{if(!d||!PIC.has(d.id))return[];const i=new Image(400,300);i.className=c;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();i.src=`../../img/s/${d.id}.webp`;return[i]};
 const recipe=(d,n,seen)=>{const out=i=>i.opt&&Z.x.some(j=>NO[j][1].test(i.n)),I=el('ul','in2',...d.i.filter(i=>!out(i)).map(i=>el('li',i.on?'on':'',el('b','',i.n,...(i.opt?[el('small','','없어도 돼요')]:[])),el('span','',amt(i,n)))));
@@ -306,7 +307,7 @@ function showCart(id,n){
 
   };
   const step=(k,label)=>{
-   const b=but(k>0?'+':'−',()=>{cart.n+=k;update()});
+   const b=but(k>0?'+':'−',e=>{cart.n+=k;update();portionChanged(e)});
    b.disabled=cart.n+k<1||cart.n+k>12;b.setAttribute('aria-label',label);return b
   };
   $('cart-count').replaceChildren(step(-1,'한 명 줄이기'),el('b','',cart.n+'인분'),step(1,'한 명 늘리기'));
@@ -355,7 +356,7 @@ const redo=()=>{if(got)return draw();if(Z.t==='week')make();else if(Z.t==='one'&
 $('t').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='shop')return showCart();got=null;Z.t=b.dataset.v;if(Z.t==='week'&&!Z.W.length)make();if(Z.t==='one'&&!cur)return next();draw()};
 $('k').append(...[['','모두'],['rice','밥'],['noodle','면'],['stew','찌개'],['main','고기 · 생선'],['light','가볍게'],['side','국 · 반찬']].map(([v,t])=>{const b=but(t,()=>{Z.k=v;redo()},'');b.dataset.v=v;return b}));
 for(const[i,A]of[['v',HAVE],['x',NO]])$(i).append(...A.map(([t],j)=>but(t,()=>{Z[i]=Z[i].includes(j)?Z[i].filter(x=>x!==j):[...Z[i],j];more=false;if(i==='v'&&Z.t==='week'&&!got){draw()}else redo()},'')));
-$('a').onchange=e=>{const n=e.target.name;if(!n)return;Z[n]=e.target.type==='checkbox'?+e.target.checked:n==='n'?Math.min(12,Math.max(1,Math.round(+e.target.value)||2)):e.target.value;if(n==='n'){F.n.value=Z.n;return draw()}if(n==='d'){return draw()}redo()};
+$('a').onchange=e=>{const n=e.target.name,old=Z.n;if(!n)return;Z[n]=e.target.type==='checkbox'?+e.target.checked:n==='n'?Math.min(12,Math.max(1,Math.round(+e.target.value)||2)):e.target.value;if(n==='n'){F.n.value=Z.n;if(Z.n!==old)portionChanged(e);return draw()}if(n==='d'){return draw()}redo()};
 $('go').onclick=()=>{if(Z.t==='week'||got){got=null;make();draw()}else if(Z.t==='have'){const L=ready(opts()).find(list=>list.length)||[],d=draw1(L.filter(d=>d.id!==Z.hd),d=>chance(d,opts())+.01)||L[0];if(!d)return;Z.hd=d.id;more=true;draw();document.querySelectorAll('.hd[open]').forEach(x=>x.open=false);const x=document.querySelector(`.hd[data-dish="${d.id}"]`);if(x){x.open=true;setTimeout(()=>x.scrollIntoView({block:'start'}),60)}}else next()};$('tl').onclick=()=>$(Z.t==='have'&&!got?'one':'ls').scrollIntoView();$('bk').onclick=()=>{if(Z.t==='week'){if(undo&&!got){Z.W=JSON.parse(undo);undo=null;open.clear();draw()}return}const d=past.pop();if(d)pickd(d,1)};
 $('prt').onclick=()=>print();$('clr').onclick=()=>{(got||Z).on={};draw()};$('cp').onclick=()=>{const S=got||Z;copy($('cp'),shopText(shop(S.W,+S.n||2,got?[]:Z.v).filter(g=>g[0]!==OWN)))};
 $('ical').onclick=()=>{const S=got||Z,a=day(S.d)||T;ics('dinner.ics',S.W.map((x,c)=>x.m&&{id:'dinner-'+iso(plus(a,c)),d:plus(a,c),t:'저녁: '+[x.m,x.s].filter(Boolean).map(i=>BY[i].n).join(', '),n:`${took(BY[x.m].m)}쯤 걸려요\n${location.href.split('#')[0]}#${x.m}`,al:'none'}).filter(Boolean).concat({id:'dinner-next-'+iso(plus(a,S.W.length-1)),d:plus(a,S.W.length-1),h:'11:00',m:10,t:'다음 저녁 식단 짜기',n:location.href.split('#')[0],al:'PT0S'}))};
@@ -732,6 +733,54 @@ if(is('main')&&!is('.sis,.kin')&&/^https?:$/.test(b.protocol)&&b.host!==location
 const field=x=>x.closest('.tool')?'tool':x.closest('.flt,.srch,#guide-search,#row-search,#camp-area,#rfl')?'find':'';
 on('input',field);on('change',field);
 on('submit',x=>x.closest('.srch')?'find':'');
-/* feature-actions */
+{
+const path=location.pathname.replace(/index\.html$/,'');
+const steps=/^\/r\/[a-z0-9-]+-steps\/$/.test(path);
+const feature=steps||/^\/tool\/(checkout|race|compare|bag|doubles|cancel|school|submit|stay|topic|stitch)\/$/.test(path);
+const basic=h.dataset.key==='cooking'&&!steps&&/^\/r\/[a-z0-9-]+\/$/.test(path);
+const menu=h.dataset.key==='cooking'&&path==='/tool/menu/';
+if(basic||menu)document.addEventListener('hobby:portion',()=>act('portion'));
+if(feature||basic||menu){
+const start=()=>{if(feature)act('start')};
+const click=e=>{
+if(!e.isTrusted)return;
+const b=e.target.closest('button');
+if(!b||b.disabled||!b.closest('main')||b.closest('[data-share],[data-go],#co-alarm,.race-slots,#cancelCalendar'))return;
+if(b.matches('#pan-copy,#pan-missing,#rcp,#cp,#cart-copy,#msCopy,#fbCopy,#hxCopy,.psDocs button')){act('copy');return}
+if(b.matches('#prt,#submitPrint,#topicPrint,#hxPrint,#knPrint')){act('print');return}
+if(b.matches('[data-size]')){
+if(b.getAttribute('aria-pressed')!=='true'){start();act('portion')}
+return
+}
+if(b.matches('.ck2')){
+if(!b.classList.contains('k')){start();act('timer')}
+return
+}
+if(!feature||!b.closest('.tool'))return;
+start();
+if(b.id==='topicStart'&&b.textContent==='시간 재기')act('timer');
+if(b.id==='pan-next'&&!b.closest('[hidden]')&&document.querySelector('.pan-step:last-child:not([hidden])'))act('finish');
+};
+document.addEventListener('click',click,true);
+if(path==='/tool/stitch/')document.addEventListener('click',e=>{
+if(!e.isTrusted||!e.target.closest('#knStep'))return;
+const meter=document.getElementById('knProgress');
+if(meter&&meter.value===meter.max)act('finish')
+});
+if(feature){
+const edit=e=>{
+const x=e.target;
+if(!e.isTrusted||!x.matches('input,select,textarea')||!x.closest('.tool'))return;
+start();
+if(e.type==='change'&&x.type==='checkbox'&&x.checked){
+const list=x.closest('#submitTasks,#race-list,#wh,.psDocs');
+if(list&&!list.querySelector('input[type=checkbox]:not(:checked)'))act('finish')
+}
+};
+document.addEventListener('input',edit,true);
+document.addEventListener('change',edit,true)
+}
+}
+}
 }}
 </script></body></html>

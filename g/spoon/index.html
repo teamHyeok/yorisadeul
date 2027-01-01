@@ -384,6 +384,54 @@ if(is('main')&&!is('.sis,.kin')&&/^https?:$/.test(b.protocol)&&b.host!==location
 const field=x=>x.closest('.tool')?'tool':x.closest('.flt,.srch,#guide-search,#row-search,#camp-area,#rfl')?'find':'';
 on('input',field);on('change',field);
 on('submit',x=>x.closest('.srch')?'find':'');
-/* feature-actions */
+{
+const path=location.pathname.replace(/index\.html$/,'');
+const steps=/^\/r\/[a-z0-9-]+-steps\/$/.test(path);
+const feature=steps||/^\/tool\/(checkout|race|compare|bag|doubles|cancel|school|submit|stay|topic|stitch)\/$/.test(path);
+const basic=h.dataset.key==='cooking'&&!steps&&/^\/r\/[a-z0-9-]+\/$/.test(path);
+const menu=h.dataset.key==='cooking'&&path==='/tool/menu/';
+if(basic||menu)document.addEventListener('hobby:portion',()=>act('portion'));
+if(feature||basic||menu){
+const start=()=>{if(feature)act('start')};
+const click=e=>{
+if(!e.isTrusted)return;
+const b=e.target.closest('button');
+if(!b||b.disabled||!b.closest('main')||b.closest('[data-share],[data-go],#co-alarm,.race-slots,#cancelCalendar'))return;
+if(b.matches('#pan-copy,#pan-missing,#rcp,#cp,#cart-copy,#msCopy,#fbCopy,#hxCopy,.psDocs button')){act('copy');return}
+if(b.matches('#prt,#submitPrint,#topicPrint,#hxPrint,#knPrint')){act('print');return}
+if(b.matches('[data-size]')){
+if(b.getAttribute('aria-pressed')!=='true'){start();act('portion')}
+return
+}
+if(b.matches('.ck2')){
+if(!b.classList.contains('k')){start();act('timer')}
+return
+}
+if(!feature||!b.closest('.tool'))return;
+start();
+if(b.id==='topicStart'&&b.textContent==='시간 재기')act('timer');
+if(b.id==='pan-next'&&!b.closest('[hidden]')&&document.querySelector('.pan-step:last-child:not([hidden])'))act('finish');
+};
+document.addEventListener('click',click,true);
+if(path==='/tool/stitch/')document.addEventListener('click',e=>{
+if(!e.isTrusted||!e.target.closest('#knStep'))return;
+const meter=document.getElementById('knProgress');
+if(meter&&meter.value===meter.max)act('finish')
+});
+if(feature){
+const edit=e=>{
+const x=e.target;
+if(!e.isTrusted||!x.matches('input,select,textarea')||!x.closest('.tool'))return;
+start();
+if(e.type==='change'&&x.type==='checkbox'&&x.checked){
+const list=x.closest('#submitTasks,#race-list,#wh,.psDocs');
+if(list&&!list.querySelector('input[type=checkbox]:not(:checked)'))act('finish')
+}
+};
+document.addEventListener('input',edit,true);
+document.addEventListener('change',edit,true)
+}
+}
+}
 }}
 </script></body></html>
