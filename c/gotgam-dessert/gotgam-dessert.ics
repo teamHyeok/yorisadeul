@@ -4,25 +4,20 @@ PRODID:-//gadeul//KO
 CALSCALE:GREGORIAN
 X-WR-CALNAME:상주곶감 디저트·다식 경연대회
 BEGIN:VEVENT
-UID:gotgam-dessert-close-20261231@cooking.gadeul
+UID:gotgam-dessert-look-2027@cooking.gadeul
 DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:접수 마감: 상주곶감 디저트·다식 경연대회
-DESCRIPTION:https://www.sangju.go.kr/gotgamfestival/page/10015/10003.tc?p
- ageDtlOrdrNo=1&importUrl=%2Fboard%2Fview.tc&boardNo=69&boardMngNo=2\n날
- 짜는 바뀔 수 있어요. 공식 안내를 확인하세요.\n정리
- 한 쪽: https://yorisadeul.com/c/gotgam-dessert/
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:곶감 디저트·다식 접수 열렸는지 보기
+DESCRIPTION:지난번에는 2026.12.31에 접수를 마감했어요.\nhtt
+ ps://www.sangju.go.kr/gotgamfestival/page/10015/10003.tc?pageDtlOrdrNo=1
+ &importUrl=%2Fboard%2Fview.tc&boardNo=69&boardMngNo=2\n정리한 쪽: ht
+ tps://yorisadeul.com/c/gotgam-dessert/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:접수 마감: 상주곶감 디저트·다식 경연대회
-TRIGGER:-P13DT15H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:접수 마감: 상주곶감 디저트·다식 경연대회
-TRIGGER:-PT14H
+DESCRIPTION:곶감 디저트·다식 접수 열렸는지 보기
+TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

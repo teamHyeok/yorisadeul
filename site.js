@@ -647,7 +647,7 @@ async function loadMore(){
   const r=await fetch('more.json',{signal:controller.signal});
   if(!r.ok)throw Error('Search data unavailable');
   const groups=await r.json();
-  ex=groups.flatMap(([g,u,L])=>L.map(([h,n,s,w,d,b])=>({g,u,h,t:n,title:titleKey(n),s,w:w||'',d,b:b||0,n:flat(n),a:flat(n+' '+s),z:flat(w||'')})));
+  ex=groups.flatMap(([g,u,L])=>L.map(([h,n,s,w,d,b,terms=''])=>({g,u,h,t:n,title:titleKey(n),s,w:w||'',d,b:b||0,n:flat(n),a:flat(n+' '+s+' '+terms),z:flat(w||'')})));
   moreState='ready';seen=Object.create(null);asked=null
  }catch{moreState='failed'}
  finally{clearTimeout(timeout)}
@@ -1193,12 +1193,13 @@ if(location.hash==='#check'||window.name==='check')document.fonts.ready.then(()=
    if(is('button[data-id],button[data-did],button[data-pin],#rless,#rmore'))return;
    if(is('.mp'))return 'map';
    if(is('a[download]'))return /\.ics$/i.test(b.download)||/\.ics$/i.test(b.pathname)?'cal':'';
-   if(is('[data-go=cal],.cal-file,#ical,#ical2,#tocal')||b.protocol==='webcal:'||b.hostname==='calendar.google.com')return 'cal';
+   if(is('[data-go=cal],.cal-file,#ical,#ical2,#tocal,#co-alarm,.race-slots,#cancelCalendar')||b.protocol==='webcal:'||b.hostname==='calendar.google.com')return 'cal';
    if(is('button')&&is('.tool,.ck2'))return 'tool';
    if(is('.flt,.srt'))return 'find';
    if(is('main')&&!is('.sis,.kin')&&/^https?:$/.test(b.protocol)&&b.host!==location.host)return 'out'
   });
   const field=x=>x.closest('.tool')?'tool':x.closest('.flt,.srch,#guide-search,#row-search,#camp-area,#rfl')?'find':'';
   on('input',field);on('change',field);
-  on('submit',x=>x.closest('.srch')?'find':'')
+  on('submit',x=>x.closest('.srch')?'find':'');
+  /* feature-actions */
  }}
